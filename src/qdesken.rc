@@ -43,12 +43,27 @@ BEGIN
     171, "%s is reserved by Windows.\n\nChoose another shortcut for ""%s""."
     172, "%s is used for ""%s"" and for ""%s"".\n\nEach shortcut must be different."
     173, "Without an icon, QuadDesk can only be shown with the shortcut %s.\n\nWhile it is hidden, the preferences are only available in the Control Panel."
-    174, "QuadDesk is already running."
     175, "QuadDesk could not start: it could not install its keyboard and window hooks (QDHOOK.DLL)."
-    180, "About QuadDesk"
-    181, "%s %s\n\nVirtual desktops for Windows 3.1\n\nCopyright © 2026 Juan Sicilia\nReleased under the MIT License."
     190, "QuadDesk"
     191, "Sets the shortcuts and options of QuadDesk virtual desktops."
+    180, "Version %s"
+END
+
+IDI_QUADDESK ICON "quaddesk.ico"
+
+DLG_ABOUT DIALOG 30, 30, 214, 104
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About QuadDesk"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            IDI_QUADDESK, -1, 12, 12, 18, 20
+    LTEXT           "QuadDesk", -1, 44, 10, 162, 8
+    LTEXT           "", IDC_ABOUT_VERSION, 44, 20, 162, 8
+    LTEXT           "Virtual desktops for Windows 3.1", -1, 44, 34, 162, 8
+    LTEXT           "Copyright © 2026 Juan Sicilia", -1, 44, 48, 162, 8
+    LTEXT           "Released under the MIT License.", -1, 44, 58, 162, 8
+    LTEXT           "github.com/siciliajuan/quaddesk", -1, 44, 72, 162, 8
+    DEFPUSHBUTTON   "OK", IDOK, 82, 86, 50, 14
 END
 
 DLG_PREFS DIALOG 20, 20, 280, 176

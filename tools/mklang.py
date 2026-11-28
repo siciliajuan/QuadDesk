@@ -17,10 +17,9 @@ T = {
   e_res='%s is reserved by Windows.\n\nChoose another shortcut for "%s".',
   e_dup='%s is used for "%s" and for "%s".\n\nEach shortcut must be different.',
   e_noicon='Without an icon, QuadDesk can only be shown with the shortcut %s.\n\nWhile it is hidden, the preferences are only available in the Control Panel.',
-  e_running='QuadDesk is already running.',
   e_hooks='QuadDesk could not start: it could not install its keyboard and window hooks (QDHOOK.DLL).',
-  about_title='About QuadDesk',
-  about='%s %s\n\nVirtual desktops for Windows 3.1\n\nCopyright \xa9 2026 Juan Sicilia\nReleased under the MIT License.',
+  about=dict(caption='About QuadDesk', version='Version %s', tagline='Virtual desktops for Windows 3.1',
+             license='Released under the MIT License.', ok='OK'),
   cpl_name='QuadDesk', cpl_info='Sets the shortcuts and options of QuadDesk virtual desktops.',
   dlg=dict(caption='QuadDesk Preferences', g1='Shortcuts', labels=['&Up:','&Down:','&Left:','&Right:','Sho&w/hide:'],
            g2='When minimized', icon='Show &icon', g3='Start-up', start='&Start QuadDesk with Windows',
@@ -36,10 +35,9 @@ T = {
   e_res='Windows reserva %s.\n\nElija otro atajo para \xab%s\xbb.',
   e_dup='%s est\xe1 asignado a \xab%s\xbb y a \xab%s\xbb.\n\nCada atajo debe ser distinto.',
   e_noicon='Sin icono, QuadDesk solo se podr\xe1 mostrar con el atajo %s.\n\nMientras est\xe9 oculto, las preferencias solo estar\xe1n disponibles en el Panel de control.',
-  e_running='QuadDesk ya est\xe1 en marcha.',
   e_hooks='QuadDesk no ha podido arrancar: no ha podido instalar sus enlaces con el teclado y las ventanas (QDHOOK.DLL).',
-  about_title='Acerca de QuadDesk',
-  about='%s %s\n\nEscritorios virtuales para Windows 3.1\n\nCopyright \xa9 2026 Juan Sicilia\nPublicado con la licencia MIT.',
+  about=dict(caption='Acerca de QuadDesk', version='Versi\xf3n %s', tagline='Escritorios virtuales para Windows 3.1',
+             license='Publicado con la licencia MIT.', ok='Aceptar'),
   cpl_name='QuadDesk', cpl_info='Atajos y opciones de los escritorios virtuales de QuadDesk.',
   dlg=dict(caption='Preferencias de QuadDesk', g1='Teclas de acceso r\xe1pido',
            labels=['&Arriba:','A&bajo:','I&zquierda:','&Derecha:','&Mostrar/ocultar:'],
@@ -62,10 +60,25 @@ def rc(lang):
     for i, s in enumerate(t['rows']): out.append(f'    {130+i}, {q(s)}')
     for i, s in enumerate(t['mods']): out.append(f'    {140+i}, {q(s)}')
     for i, s in enumerate(t['keys']): out.append(f'    {150+i}, {q(s)}')
-    for i, k in [(170,'e_nomod'),(171,'e_res'),(172,'e_dup'),(173,'e_noicon'),(174,'e_running'),(175,'e_hooks'),
-                 (180,'about_title'),(181,'about'),(190,'cpl_name'),(191,'cpl_info')]:
+    for i, k in [(170,'e_nomod'),(171,'e_res'),(172,'e_dup'),(173,'e_noicon'),(175,'e_hooks'),
+                 (190,'cpl_name'),(191,'cpl_info')]:
         out.append(f'    {i}, {q(t[k])}')
+    out.append(f'    180, {q(t["about"]["version"])}')
     out.append('END'); out.append('')
+    # About box (D-146)
+    a = t['about']
+    out += ['IDI_QUADDESK ICON "quaddesk.ico"', '',
+            'DLG_ABOUT DIALOG 30, 30, 214, 104', 'STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU',
+            f'CAPTION {q(a["caption"])}', 'FONT 8, "MS Sans Serif"', 'BEGIN',
+            '    ICON            IDI_QUADDESK, -1, 12, 12, 18, 20',
+            '    LTEXT           "QuadDesk", -1, 44, 10, 162, 8',
+            '    LTEXT           "", IDC_ABOUT_VERSION, 44, 20, 162, 8',
+            f'    LTEXT           {q(a["tagline"])}, -1, 44, 34, 162, 8',
+            f'    LTEXT           {q("Copyright " + chr(0xa9) + " 2026 Juan Sicilia")}, -1, 44, 48, 162, 8',
+            f'    LTEXT           {q(a["license"])}, -1, 44, 58, 162, 8',
+            '    LTEXT           "github.com/siciliajuan/quaddesk", -1, 44, 72, 162, 8',
+            f'    DEFPUSHBUTTON   {q(a["ok"])}, IDOK, 82, 86, 50, 14',
+            'END', '']
     # dialog geometry
     lx = 14; cx = lx + d['lw'] + 2
     mw = d['modw']; ax = cx + mw[0] + 2; sx = ax + mw[1] + 2; kx = sx + mw[2] + 2

@@ -74,6 +74,7 @@ HINSTANCE        g_hInst;
 QDSETTINGS       g_set;                /* preferences (settings.c)           */
 static char      g_exePath[144];       /* full path of QUADDESK.EXE          */
 static UINT      g_reloadMsg;          /* RELOAD_MSG_NAME                    */
+static UINT      g_showMsg;            /* SHOW_MSG_NAME                      */
 #define WM_QD_HIDE (WM_USER + 300)     /* hide instead of minimize           */
 HWND             g_hwndMain;
 int              g_current = 0;
@@ -1188,6 +1189,11 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         ApplySettings();
         return 0;
     }
+    if (msg == g_showMsg && g_showMsg != 0)
+    {
+        PagerShow();
+        return 0;
+    }
     switch (msg)
     {
     case WM_CREATE:
@@ -1366,17 +1372,20 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     g_hInst = hInstance;
     GetModuleFileName(hInstance, g_exePath, sizeof(g_exePath));
 
+    /* Already running: the running QuadDesk shows itself, even if it is
+       minimized or hidden, instead of a message (D-140). */
+    if (hPrevInstance)
+    {
+        HWND running = FindWindow(CLASS_NAME, NULL);
+        if (running)
+            PostMessage(running, RegisterWindowMessage(SHOW_MSG_NAME), 0, 0L);
+        return 0;
+    }
+
     /* Texts first: without a language DLL QuadDesk does not start (D-127). */
     if (LangLoad(hInstance) == NULL)
     {
         MessageBox(NULL, LANG_MISSING_MSG, APP_NAME, MB_OK | MB_ICONSTOP);
-        return 0;
-    }
-
-    if (hPrevInstance)
-    {
-        MessageBox(NULL, Str(IDS_E_RUNNING), APP_NAME,
-                   MB_OK | MB_ICONINFORMATION);
         return 0;
     }
 
@@ -1393,6 +1402,7 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     SettingsLoad(&g_set, g_exePath);
     QDSetHotkeys(g_set.key);
     g_reloadMsg = RegisterWindowMessage(RELOAD_MSG_NAME);
+    g_showMsg   = RegisterWindowMessage(SHOW_MSG_NAME);
     Ctl3dStart(hInstance);
 
     /* Fixed size; first shown in the top right corner of the screen. */

@@ -16,6 +16,10 @@
    changed outside it (Control Panel): it reloads them. */
 #define RELOAD_MSG_NAME "QuadDeskReloadSettings"
 
+/* Sent (registered message) by a second QUADDESK.EXE to the running one:
+   show yourself (D-140). */
+#define SHOW_MSG_NAME   "QuadDeskShow"
+
 typedef struct
 {
     WORD key[QD_NUM_KEYS];  /* QD_LEFT..QD_SHOW: QD_KEY(vk, mods)        */

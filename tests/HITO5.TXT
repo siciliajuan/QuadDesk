@@ -1,0 +1,83 @@
+QUADDESK - PRUEBA DEL HITO 5 (AYUDA, README E INSTALACIÓN, v0.6)
+================================================================
+
+El hito se prueba en tres partes: A (Acerca de, abrir QuadDesk ya abierto,
+README y LEAME), B (ayuda) y C (instalación y desinstalación).
+
+PARTE A
+-------
+Sustituye QUADDESK.EXE, QDESKEN.DLL y QDESKES.DLL (las demás no cambian,
+pero puedes copiarlas todas). Cierra antes QuadDesk y el Panel de control,
+o reinicia Windows.
+
+Escritorios:   1  2
+               3  4
+
+
+PRUEBA 1 - ACERCA DE
+--------------------
+  1. Ayuda > Acerca de QuadDesk... (Help > About QuadDesk...).
+     - Un diálogo con el icono de QuadDesk (la cuadrícula de 2x2 con el
+       escritorio 1 en azul) a la izquierda y, a la derecha:
+         QuadDesk
+         Version 0.6 / Versión 0.6
+         Virtual desktops for Windows 3.1 /
+           Escritorios virtuales para Windows 3.1
+         Copyright © 2026 Juan Sicilia
+         Released under the MIT License. / Publicado con la licencia MIT.
+         github.com/siciliajuan/quaddesk
+       y el botón OK / Aceptar.
+     - Nada aparece cortado, en los dos idiomas (prueba con sLanguage=esp
+       como en la prueba 16 de HITO4.TXT).
+  2. Ciérralo con el botón, con Intro y con Esc.
+  3. Ábrelo desde el menú de sistema del pager y desde el del icono.
+     - Igual.
+
+
+PRUEBA 2 - ICONO DEL PROGRAMA
+-----------------------------
+  1. En el Administrador de programas, crea un elemento para
+     QUADDESK.EXE (Archivo > Nuevo > Elemento de programa).
+     - El elemento muestra el icono de QuadDesk.
+  2. Ábrelo y minimízalo.
+     - Al minimizar sigue saliendo el icono VIVO: el escritorio activo
+       cambia al cambiar de escritorio y los avisos parpadean.
+
+
+PRUEBA 3 - ABRIR QUADDESK CUANDO YA ESTÁ ABIERTO
+------------------------------------------------
+  En cada caso, abre QuadDesk otra vez (desde su elemento del
+  Administrador de programas o con doble clic en QUADDESK.EXE).
+  1. QuadDesk abierto, detrás de otras ventanas.
+     - Pasa al frente y queda activo. No sale ningún mensaje.
+  2. QuadDesk minimizado (icono vivo).
+     - Se restaura y queda activo.
+  3. QuadDesk oculto ("Show icon" desmarcado y minimizado).
+     - Aparece abierto y activo.
+  4. En los tres casos, sigue habiendo un solo QuadDesk: la Lista de
+     tareas lo muestra una vez.
+  Vuelve a marcar "Show icon".
+
+
+PRUEBA 4 - README.TXT Y LEAME.TXT
+---------------------------------
+  1. Abre README.TXT y LEAME.TXT con el Bloc de notas.
+     - Las tildes y la eñe se ven bien (Windows ANSI).
+     - Ninguna línea pasa de la ventana a 640x480 con el Bloc de notas
+       maximizado (máximo 76 columnas).
+  2. Léelos y dime qué cambiarías: contenido, tono y lo que falte o
+     sobre. Describen la v0.6 completa, con el programa de instalación de
+     la parte C.
+
+
+PRUEBA 5 - REGRESIÓN
+--------------------
+  Repite lo básico: cambiar de escritorio con los atajos y con las celdas,
+  arrastrar una ventana a una celda, Preferencias en el pager y en el
+  Panel de control, y el atajo de mostrar/ocultar.
+
+
+QUÉ ENVIARME
+------------
+  Para cada prueba: OK o, si falla, qué has visto exactamente. Si puedes,
+  una foto del diálogo Acerca de en los dos idiomas.

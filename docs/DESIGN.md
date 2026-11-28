@@ -576,4 +576,4 @@ issues to revisit").
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
-| 5 — Help, readme, setup (v0.6) | Not started |
+| 5 — Help, readme, setup (v0.6) | In progress (part A) |

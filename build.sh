@@ -31,9 +31,10 @@ wcc $CFLAGS -fo=settings.obj ../src/settings.c
 wcc $CFLAGS -fo=prefs.obj ../src/prefs.c
 wcc $CFLAGS -fo=ctl3d.obj ../src/ctl3d.c
 wcc $CFLAGS -fo=lang.obj ../src/lang.c
+wrc -q -r -bt=windows -i=../src -fo=quaddesk.res ../src/quaddesk.rc
 wlink op q system windows file quaddesk.obj file pager.obj file settings.obj \
       file prefs.obj file ctl3d.obj file lang.obj library qdhook.lib \
-      name quaddesk.exe option stack=8k option heapsize=4k
+      name quaddesk.exe option stack=8k option heapsize=4k option resource=quaddesk.res
 
 echo "Building QDESK.CPL"
 DFLAGS="$CFLAGS -bd -zu"

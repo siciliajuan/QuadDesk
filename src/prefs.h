@@ -18,4 +18,9 @@
 #define IDC_SHOWICON    300
 #define IDC_STARTUP     301
 
+/* About box (D-146) */
+#define DLG_ABOUT       110
+#define IDI_QUADDESK    1
+#define IDC_ABOUT_VERSION 401
+
 #endif

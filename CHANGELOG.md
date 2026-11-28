@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.6 - Milestone 5: help, readme and setup (unreleased)
+
+- About box as a dialog of its own, with the QuadDesk icon, the version
+  and the address of the repository.
+- QUADDESK.EXE has an icon for Program Manager (the live icon is still
+  drawn when it is minimized).
+- Opening QuadDesk while it is running shows the running one, even if it
+  is minimized or hidden, instead of a message.
+- README.TXT and LEAME.TXT.
+
 ## v0.5 - Preferences, Control Panel and languages (2026-11-28)
 
 - Preferences dialog (Options > Preferences, or the system menu of the

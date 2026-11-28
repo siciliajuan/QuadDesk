@@ -4,7 +4,7 @@ Source for the language DLLs `QDESKEN.DLL` and `QDESKES.DLL` (D-126,
 D-127). Every text the user can see is here. `&` marks the access key
 (underlined letter); `%d` and `%s` are filled in by the program.
 
-Status: **approved** and in v0.5 (D-137, D-139).
+Status: **approved** and in v0.5 (D-137, D-139); About dialog added in v0.6 (D-146).
 
 Spanish terms follow the Spanish edition of Windows 3.1: *Aceptar*,
 *Cancelar*, *Mayús*, *Supr*, *Re Pág*, *Av Pág*, *Panel de control*,
@@ -84,7 +84,6 @@ In messages and the status bar, shortcuts are written `Ctrl+Alt+Shift+Space`
 | E2 | `%s is reserved by Windows.`<br><br>`Choose another shortcut for "%s".` | `Windows reserva %s.`<br><br>`Elija otro atajo para «%s».` | |
 | E3 | `%s is used for "%s" and for "%s".`<br><br>`Each shortcut must be different.` | `%s está asignado a «%s» y a «%s».`<br><br>`Cada atajo debe ser distinto.` | |
 | E4 | `Without an icon, QuadDesk can only be shown with the shortcut %s.`<br><br>`While it is hidden, the preferences are only available in the Control Panel.` | `Sin icono, QuadDesk solo se podrá mostrar con el atajo %s.`<br><br>`Mientras esté oculto, las preferencias solo estarán disponibles en el Panel de control.` | As in the canvas mock-up |
-| E5 | `QuadDesk is already running.` | `QuadDesk ya está en marcha.` | ❓ Disappears if a second launch shows the running QuadDesk (proposal pending) |
 | E6 | `QuadDesk could not start: it could not install its keyboard and window hooks (QDHOOK.DLL).` | `QuadDesk no ha podido arrancar: no ha podido instalar sus enlaces con el teclado y las ventanas (QDHOOK.DLL).` | Today: "could not install its system hooks" |
 | E7 | `QuadDesk cannot find its language files (QDESKEN.DLL, QDESKES.DLL). Please reinstall QuadDesk.` | — | Fixed text in QUADDESK.EXE, English only (D-127) |
 
@@ -96,10 +95,14 @@ Spanish messages use *usted* (*Elija*), as Windows 3.1 does.
 |---|---|---|---|
 | C1 | `QuadDesk` | `QuadDesk` | Name under the icon |
 | C2 | `Sets the shortcuts and options of QuadDesk virtual desktops.` | `Atajos y opciones de los escritorios virtuales de QuadDesk.` | At most 63 characters |
-| A1 | `About QuadDesk` | `Acerca de QuadDesk` | Caption |
-| A2 | `Virtual desktops for Windows 3.1` | `Escritorios virtuales para Windows 3.1` | |
-| A3 | `Copyright © 2026 Juan Sicilia` | `Copyright © 2026 Juan Sicilia` | |
-| A4 | `Released under the MIT License.` | `Publicado con la licencia MIT.` | The About box is reviewed in v0.6 (D-069) |
+| A1 | `About QuadDesk` | `Acerca de QuadDesk` | Caption of the About dialog (D-146), with the QuadDesk icon |
+| A2 | `QuadDesk` | `QuadDesk` | |
+| A3 | `Version %s` | `Versión %s` | `%s` = 0.6 |
+| A4 | `Virtual desktops for Windows 3.1` | `Escritorios virtuales para Windows 3.1` | |
+| A5 | `Copyright © 2026 Juan Sicilia` | `Copyright © 2026 Juan Sicilia` | |
+| A6 | `Released under the MIT License.` | `Publicado con la licencia MIT.` | |
+| A7 | `github.com/siciliajuan/quaddesk` | `github.com/siciliajuan/quaddesk` | |
+| A8 | `OK` | `Aceptar` | |
 
 ## 7. Status bar
 

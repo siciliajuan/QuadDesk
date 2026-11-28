@@ -43,12 +43,27 @@ BEGIN
     171, "Windows reserva %s.\n\nElija otro atajo para «%s»."
     172, "%s está asignado a «%s» y a «%s».\n\nCada atajo debe ser distinto."
     173, "Sin icono, QuadDesk solo se podrá mostrar con el atajo %s.\n\nMientras esté oculto, las preferencias solo estarán disponibles en el Panel de control."
-    174, "QuadDesk ya está en marcha."
     175, "QuadDesk no ha podido arrancar: no ha podido instalar sus enlaces con el teclado y las ventanas (QDHOOK.DLL)."
-    180, "Acerca de QuadDesk"
-    181, "%s %s\n\nEscritorios virtuales para Windows 3.1\n\nCopyright © 2026 Juan Sicilia\nPublicado con la licencia MIT."
     190, "QuadDesk"
     191, "Atajos y opciones de los escritorios virtuales de QuadDesk."
+    180, "Versión %s"
+END
+
+IDI_QUADDESK ICON "quaddesk.ico"
+
+DLG_ABOUT DIALOG 30, 30, 214, 104
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Acerca de QuadDesk"
+FONT 8, "MS Sans Serif"
+BEGIN
+    ICON            IDI_QUADDESK, -1, 12, 12, 18, 20
+    LTEXT           "QuadDesk", -1, 44, 10, 162, 8
+    LTEXT           "", IDC_ABOUT_VERSION, 44, 20, 162, 8
+    LTEXT           "Escritorios virtuales para Windows 3.1", -1, 44, 34, 162, 8
+    LTEXT           "Copyright © 2026 Juan Sicilia", -1, 44, 48, 162, 8
+    LTEXT           "Publicado con la licencia MIT.", -1, 44, 58, 162, 8
+    LTEXT           "github.com/siciliajuan/quaddesk", -1, 44, 72, 162, 8
+    DEFPUSHBUTTON   "Aceptar", IDOK, 82, 86, 50, 14
 END
 
 DLG_PREFS DIALOG 20, 20, 316, 176

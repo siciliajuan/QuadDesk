@@ -31,6 +31,7 @@
 #include "qdcore.h"
 #include "settings.h"
 #include "lang.h"
+#include "prefs.h"
 
 extern QDSETTINGS g_set;
 
@@ -832,28 +833,56 @@ void PagerClick(int x, int y)
    minimized -> restored and brought to the front;
    open but not active -> brought to the front;
    open and active -> minimized. */
-void PagerToggle(void)
+/* Shown, restored or brought to the front, whatever its state: used by
+   the show/hide shortcut and when QuadDesk is opened again (D-140). */
+void PagerShow(void)
 {
     if (!IsWindowVisible(g_hwndMain))
         ShowWindow(g_hwndMain, SW_SHOWNORMAL);          /* hidden */
     else if (IsIconic(g_hwndMain))
         ShowWindow(g_hwndMain, SW_RESTORE);
-    else if (GetActiveWindow() != g_hwndMain)
-    {
-        BringWindowToTop(g_hwndMain);
-        SetActiveWindow(g_hwndMain);
-    }
-    else
-    {
+    BringWindowToTop(g_hwndMain);
+    SetActiveWindow(g_hwndMain);
+}
+
+void PagerToggle(void)
+{
+    if (IsWindowVisible(g_hwndMain) && !IsIconic(g_hwndMain) &&
+        GetActiveWindow() == g_hwndMain)
         MinimizePager();
+    else
+        PagerShow();
+}
+
+/* About box (D-146): a dialog of the language DLL, with the version
+   filled in here. */
+BOOL CALLBACK _export AboutProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam)
+{
+    char text[64];
+    (void)lParam;
+
+    switch (msg)
+    {
+    case WM_INITDIALOG:
+        wsprintf(text, Str(IDS_ABOUT_VERSION), (LPSTR)APP_VERSION);
+        SetDlgItemText(dlg, IDC_ABOUT_VERSION, text);
+        return TRUE;
+    case WM_COMMAND:
+        if (wParam == IDOK || wParam == IDCANCEL)
+        {
+            EndDialog(dlg, 0);
+            return TRUE;
+        }
+        break;
     }
+    return FALSE;
 }
 
 static void About(void)
 {
-    char text[300];
-    wsprintf(text, Str(IDS_ABOUT_TEXT), (LPSTR)APP_NAME, (LPSTR)APP_VERSION);
-    MessageBox(g_hwndMain, text, Str(IDS_ABOUT_TITLE), MB_OK | MB_ICONINFORMATION);
+    FARPROC proc = MakeProcInstance((FARPROC)AboutProc, g_hInst);
+    DialogBox(LangRes(), MAKEINTRESOURCE(DLG_ABOUT), g_hwndMain, (DLGPROC)proc);
+    FreeProcInstance(proc);
 }
 
 /* Double click in the window list: like Switch To in the Task List

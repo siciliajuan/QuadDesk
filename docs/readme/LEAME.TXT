@@ -1,0 +1,163 @@
+QuadDesk 0.6 - Escritorios virtuales para Windows 3.1
+=====================================================
+
+QuadDesk da a Windows 3.1 cuatro escritorios virtuales, en una cuadrícula
+de 2x2. Cada escritorio tiene sus propias ventanas; se pasa de uno a otro
+con el teclado o con el pager, una pequeña ventana que muestra los cuatro
+escritorios a escala.
+
+Copyright (c) 2026 Juan Sicilia. Publicado con la licencia MIT.
+https://github.com/siciliajuan/quaddesk
+
+
+CONTENIDO
+---------
+  1. Requisitos
+  2. Instalación
+  3. Primeros pasos
+  4. Mover ventanas a otro escritorio
+  5. Minimizar QuadDesk
+  6. Preferencias
+  7. Problemas conocidos
+  8. Desinstalación
+  9. Archivos
+
+
+1. REQUISITOS
+-------------
+  - Windows 3.1 o Windows para Trabajo en Grupo 3.11, en cualquier modo
+    (probado en modo 386 mejorado).
+  - Diseñado para VGA (640x480); funciona a resoluciones mayores.
+  - Unos 100 KB de espacio en disco.
+
+
+2. INSTALACIÓN
+--------------
+  1. Introduzca el disquete de QuadDesk.
+  2. En el Administrador de programas, elija Archivo > Ejecutar y escriba
+     A:\SETUP (o haga doble clic en SETUP.EXE en el Administrador de
+     archivos).
+  3. Acepte o cambie el directorio (C:\QUADDESK por omisión).
+
+  El programa de instalación copia los archivos, crea el grupo QuadDesk
+  en el Administrador de programas y añade QuadDesk al Panel de control.
+  Si hay una versión anterior instalada, la actualiza y conserva su
+  configuración. Si QuadDesk o el Panel de control están abiertos, le
+  pide que los cierre antes.
+
+
+3. PRIMEROS PASOS
+-----------------
+  Inicie QuadDesk desde su grupo del Administrador de programas. El pager
+  aparece en la esquina superior derecha de la pantalla:
+
+  - Las cuatro celdas son los cuatro escritorios; el activo está
+    resaltado. Haga clic en una celda para ir a ese escritorio.
+  - Debajo de las celdas, la lista muestra las ventanas del escritorio
+    activo, o del escritorio sobre el que está el puntero del ratón. Haga
+    doble clic en una ventana para ir a ella.
+  - La segunda lista muestra las aplicaciones minimizadas. Se ven en
+    todos los escritorios: al restaurar una, se abre en el escritorio
+    actual.
+
+  Atajos de teclado (se pueden cambiar en Preferencias):
+
+    Ctrl+Alt+Mayús+Arriba, Abajo,        Ir al escritorio que está en
+    Izquierda, Derecha                   esa dirección.
+    Ctrl+Alt+Mayús+Espacio               Mostrar u ocultar QuadDesk.
+
+  Al salir de un escritorio, sus ventanas se mueven fuera de la pantalla;
+  al volver, regresan al mismo sitio, y la ventana que tenía el foco lo
+  recupera.
+
+  Si una aplicación de otro escritorio muestra un mensaje, este se queda
+  en ese escritorio y su celda parpadea hasta que vaya allí.
+
+  Si elige una ventana de otro escritorio en la Lista de tareas
+  (Ctrl+Esc) o con Alt+Tab, QuadDesk le lleva a su escritorio.
+
+  Si abre QuadDesk cuando ya está en marcha, se muestra el que hay.
+
+
+4. MOVER VENTANAS A OTRO ESCRITORIO
+-----------------------------------
+  - Arrastre la ventana por su barra de título y suéltela sobre una celda
+    del pager. La ventana pasa a ese escritorio, en la misma posición, y
+    usted se queda donde estaba.
+  - O use "Mover al escritorio" en el menú de sistema de la ventana
+    (Alt+Espacio, E y el número del escritorio).
+
+  Los cuadros de diálogo y las ventanas minimizadas no se pueden mover:
+  van con su aplicación.
+
+
+5. MINIMIZAR QUADDESK
+---------------------
+  Al minimizarlo, QuadDesk muestra un icono vivo: una pequeña cuadrícula
+  de 2x2 con el escritorio activo en azul. Un escritorio con un mensaje
+  pendiente parpadea.
+
+  Si desactiva "Mostrar el icono" en Preferencias, al minimizar QuadDesk
+  se oculta por completo. Entonces solo se puede mostrar con el atajo de
+  mostrar/ocultar, y sus preferencias solo están disponibles en el Panel
+  de control.
+
+
+6. PREFERENCIAS
+---------------
+  Se abren con Opciones > Preferencias en el pager, desde su menú de
+  sistema, o con el icono de QuadDesk en el Panel de control. Puede
+  cambiar:
+
+  - Los cinco atajos. Cada uno debe incluir al menos una de estas teclas:
+    Ctrl o Alt. Todos deben ser distintos, y no se admiten los reservados
+    por Windows.
+  - Mostrar el icono: el icono vivo al minimizar (vea el apartado 5).
+  - Iniciar QuadDesk al arrancar Windows.
+
+  Los cambios se aplican al pulsar Aceptar. La configuración se guarda en
+  QUADDESK.INI, en el directorio de Windows.
+
+  QuadDesk está en inglés o en español, según el idioma elegido en el
+  Panel de control (Internacional).
+
+
+7. PROBLEMAS CONOCIDOS
+----------------------
+  - Los atajos no funcionan mientras un programa de MS-DOS ocupa la
+    pantalla completa. Vuelva primero a Windows (Alt+Intro o Alt+Tab).
+
+  - Cascada, Mosaico y Organizar iconos de la Lista de tareas colocan
+    todas las ventanas, también las de otros escritorios: todas pasan al
+    escritorio actual. Es también una forma rápida de reunir todas sus
+    ventanas.
+
+  - Si QuadDesk se cierra de forma inesperada, las ventanas de otros
+    escritorios se quedan fuera de la pantalla. Para recuperarlas:
+      - vuelva a abrir QuadDesk: recupera las ventanas que quedaron fuera
+        de la pantalla;
+      - o abra la Lista de tareas (Ctrl+Esc) y elija Cascada o Mosaico.
+    Cuando QuadDesk se cierra con normalidad, o al salir de Windows,
+    todas las ventanas vuelven solas.
+
+
+8. DESINSTALACIÓN
+-----------------
+  Abra "Desinstalar QuadDesk" en el grupo QuadDesk. Cierra QuadDesk
+  (devolviendo todas las ventanas) y elimina sus archivos, su grupo, su
+  entrada en el Panel de control, su línea en WIN.INI y QUADDESK.INI.
+
+
+9. ARCHIVOS
+-----------
+  QUADDESK.EXE   El programa
+  QDHOOK.DLL     Enlaces con el teclado, el ratón y las ventanas
+  QDESK.CPL      Applet del Panel de control
+  QDESKEN.DLL    Textos en inglés
+  QDESKES.DLL    Textos en español
+  QUADDESK.HLP   Ayuda (inglés)
+  QDESK_ES.HLP   Ayuda (español)
+  QDUNINST.EXE   Desinstalador
+  README.TXT     Este archivo en inglés
+  LEAME.TXT      Este archivo
+  QUADDESK.INI   Configuración (en el directorio de Windows)

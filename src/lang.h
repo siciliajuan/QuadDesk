@@ -43,12 +43,10 @@
 #define IDS_E_RESERVED  171
 #define IDS_E_DUP       172
 #define IDS_E_NOICON    173
-#define IDS_E_RUNNING   174
 #define IDS_E_HOOKS     175
 
 /* About and Control Panel (section 6) */
-#define IDS_ABOUT_TITLE 180
-#define IDS_ABOUT_TEXT  181
+#define IDS_ABOUT_VERSION 180
 #define IDS_CPL_NAME    190
 #define IDS_CPL_INFO    191
 

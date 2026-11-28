@@ -28,7 +28,9 @@ wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -fo=ctl3d.obj ..\SRC\CTL3D.C
 if errorlevel 1 goto error
 wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -fo=lang.obj ..\SRC\LANG.C
 if errorlevel 1 goto error
-wlink op q system windows file quaddesk.obj file pager.obj file settings.obj file prefs.obj file ctl3d.obj file lang.obj library qdhook.lib name quaddesk.exe option stack=8k option heapsize=4k
+wrc -q -r -bt=windows -i=..\SRC -fo=quaddesk.res ..\SRC\QUADDESK.RC
+if errorlevel 1 goto error
+wlink op q system windows file quaddesk.obj file pager.obj file settings.obj file prefs.obj file ctl3d.obj file lang.obj library qdhook.lib name quaddesk.exe option stack=8k option heapsize=4k option resource=quaddesk.res
 if errorlevel 1 goto error
 
 echo Building QDESK.CPL

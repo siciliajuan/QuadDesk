@@ -1,0 +1,7 @@
+/*
+ * quaddesk.rc - QUADDESK.EXE resources: only its icon, which Program
+ * Manager shows (D-146). The window has no class icon: when minimized,
+ * QuadDesk draws its live icon. Texts and dialogs are in the language
+ * DLLs (D-126).
+ */
+1 ICON "quaddesk.ico"
