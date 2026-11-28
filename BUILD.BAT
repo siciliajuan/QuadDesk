@@ -26,9 +26,9 @@ wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -fo=prefs.obj ..\SRC\PREFS.C
 if errorlevel 1 goto error
 wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -fo=ctl3d.obj ..\SRC\CTL3D.C
 if errorlevel 1 goto error
-wrc -q -r -bt=windows -i=..\SRC -fo=quaddesk.res ..\SRC\QUADDESK.RC
+wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -fo=lang.obj ..\SRC\LANG.C
 if errorlevel 1 goto error
-wlink op q system windows file quaddesk.obj file pager.obj file settings.obj file prefs.obj file ctl3d.obj library qdhook.lib name quaddesk.exe option stack=8k option heapsize=4k option resource=quaddesk.res
+wlink op q system windows file quaddesk.obj file pager.obj file settings.obj file prefs.obj file ctl3d.obj file lang.obj library qdhook.lib name quaddesk.exe option stack=8k option heapsize=4k
 if errorlevel 1 goto error
 
 echo Building QDESK.CPL
@@ -40,15 +40,29 @@ wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -bd -zu -fo=prefsd.obj ..\SRC\PREFS
 if errorlevel 1 goto error
 wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -bd -zu -fo=ctl3dd.obj ..\SRC\CTL3D.C
 if errorlevel 1 goto error
+wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -bd -zu -fo=langd.obj ..\SRC\LANG.C
+if errorlevel 1 goto error
 wrc -q -r -bt=windows -i=..\SRC -fo=cpl.res ..\SRC\CPL.RC
 if errorlevel 1 goto error
-wlink op q system windows_dll file cpl.obj file settingsd.obj file prefsd.obj file ctl3dd.obj name qdesk.cpl option resource=cpl.res option description 'CPL:QuadDesk' option modname=QDESK
+wlink op q system windows_dll file cpl.obj file settingsd.obj file prefsd.obj file ctl3dd.obj file langd.obj name qdesk.cpl option resource=cpl.res option description 'CPL:QuadDesk' option modname=QDESK
 if errorlevel 1 goto error
 
 echo Building QDQA.EXE (QA tool, not part of QuadDesk)
 wcc -q -bt=windows -ml -zw -ox -w4 -fo=qdqa.obj ..\TESTS\QDQA\QDQA.C
 if errorlevel 1 goto error
 wlink op q system windows file qdqa.obj name qdqa.exe option stack=8k option heapsize=4k
+if errorlevel 1 goto error
+
+echo Building QDESKEN.DLL and QDESKES.DLL (texts)
+wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -bd -zu -fo=langdll.obj ..\SRC\LANGDLL.C
+if errorlevel 1 goto error
+wrc -q -r -bt=windows -i=..\SRC -fo=qdesken.res ..\SRC\QDESKEN.RC
+if errorlevel 1 goto error
+wlink op q system windows_dll file langdll.obj name qdesken.dll option resource=qdesken.res option modname=QDESKEN
+if errorlevel 1 goto error
+wrc -q -r -bt=windows -i=..\SRC -fo=qdeskes.res ..\SRC\QDESKES.RC
+if errorlevel 1 goto error
+wlink op q system windows_dll file langdll.obj name qdeskes.dll option resource=qdeskes.res option modname=QDESKES
 if errorlevel 1 goto error
 
 echo Building QDCPLT.EXE (CPL test tool, not part of QuadDesk)
@@ -58,7 +72,7 @@ wlink op q system windows file cpltest.obj name qdcplt.exe option stack=8k optio
 if errorlevel 1 goto error
 
 cd ..
-echo Done: BUILD\QUADDESK.EXE, BUILD\QDHOOK.DLL, BUILD\QDESK.CPL and BUILD\QDQA.EXE
+echo Done: QUADDESK.EXE, QDHOOK.DLL, QDESK.CPL, QDESKEN.DLL, QDESKES.DLL, QDQA.EXE and QDCPLT.EXE in BUILD
 goto end
 
 :nowatcom

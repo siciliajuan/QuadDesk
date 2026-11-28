@@ -42,6 +42,7 @@
 #include "qdhook.h"
 #include "qdcore.h"
 #include "settings.h"
+#include "lang.h"
 
 
 #define CLASS_NAME   "QuadDeskMain"
@@ -191,7 +192,7 @@ static HMENU AddMoveMenu(HWND h)
 {
     HMENU sys = GetSystemMenu(h, FALSE);
     HMENU popup;
-    char text[16];
+    char text[32];
     int d;
 
     if (sys == NULL)
@@ -201,11 +202,11 @@ static HMENU AddMoveMenu(HWND h)
         return NULL;
     for (d = 0; d < NUM_DESKS; d++)
     {
-        wsprintf(text, "Desktop &%d", d + 1);
+        wsprintf(text, Str(IDS_MOVEDESK), d + 1);
         AppendMenu(popup, MF_STRING, QD_MOVE_ID(d), text);
     }
     AppendMenu(sys, MF_SEPARATOR, 0, NULL);
-    AppendMenu(sys, MF_POPUP, (UINT)popup, "Move to &Desktop");
+    AppendMenu(sys, MF_POPUP, (UINT)popup, Str(IDS_MOVETO));
     return popup;
 }
 
@@ -1159,7 +1160,6 @@ static void ApplySettings(void)
         HidePager();
     else if (g_set.showIcon && !IsWindowVisible(g_hwndMain))
         ShowWindow(g_hwndMain, SW_SHOWMINNOACTIVE);
-    PagerSettingsChanged();
 }
 
 void OpenPreferences(void)
@@ -1196,7 +1196,7 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         RecoverParkedWindows();
         if (!QDInstall(hwnd))
         {
-            MessageBox(NULL, "QuadDesk could not install its system hooks.",
+            MessageBox(NULL, Str(IDS_E_HOOKS),
                        APP_NAME, MB_OK | MB_ICONSTOP);
             return -1;
         }
@@ -1366,9 +1366,16 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
     g_hInst = hInstance;
     GetModuleFileName(hInstance, g_exePath, sizeof(g_exePath));
 
+    /* Texts first: without a language DLL QuadDesk does not start (D-127). */
+    if (LangLoad(hInstance) == NULL)
+    {
+        MessageBox(NULL, LANG_MISSING_MSG, APP_NAME, MB_OK | MB_ICONSTOP);
+        return 0;
+    }
+
     if (hPrevInstance)
     {
-        MessageBox(NULL, "QuadDesk is already running.", APP_NAME,
+        MessageBox(NULL, Str(IDS_E_RUNNING), APP_NAME,
                    MB_OK | MB_ICONINFORMATION);
         return 0;
     }
@@ -1412,5 +1419,6 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
         DispatchMessage(&msg);
     }
     Ctl3dStop();
+    LangFree();
     return msg.wParam;
 }

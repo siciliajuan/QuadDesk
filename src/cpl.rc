@@ -1,9 +1,9 @@
 /*
- * cpl.rc - QDESK.CPL resources (English; milestone 4 part C moves the
- * texts to the language DLLs, D-126)
+ * cpl.rc - QDESK.CPL resources: its icon, and the name and description
+ * Control Panel shows (in both languages: see cpl.c). Everything else,
+ * the dialog included, comes from the language DLLs (D-126).
  */
 #include <windows.h>
-#include "prefs.h"
 
 1 ICON "quaddesk.ico"
 
@@ -11,6 +11,6 @@ STRINGTABLE
 BEGIN
     1, "QuadDesk"
     2, "Sets the shortcuts and options of QuadDesk virtual desktops."
+    3, "QuadDesk"
+    4, "Atajos y opciones de los escritorios virtuales de QuadDesk."
 END
-
-#include "prefsdlg.rc"

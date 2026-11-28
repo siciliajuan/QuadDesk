@@ -20,6 +20,7 @@
 #include <windows.h>
 #include <string.h>
 #include "settings.h"
+#include "lang.h"
 
 /* Control Panel interface (cpl.h of the Windows 3.1 SDK) */
 #define CPL_INIT        1
@@ -51,9 +52,12 @@ typedef struct
     char  szHelpFile[128];
 } NEWCPLINFO, FAR *LPNEWCPLINFO;
 
+/* Name and description shown by Control Panel: kept in the CPL itself in
+   both languages, because CPL_INQUIRE gives resource IDs of this module
+   (cpl.rc). English 1 and 2, Spanish 3 and 4. */
 #define IDI_QUADDESK    1
-#define IDS_NAME        1
-#define IDS_INFO        2
+#define IDS_NAME        (LangIsSpanish() ? 3 : 1)
+#define IDS_INFO        (LangIsSpanish() ? 4 : 2)
 
 #define MAIN_CLASS      "QuadDeskMain"   /* QuadDesk's window class */
 
@@ -91,6 +95,11 @@ static void OpenPreferences(HWND owner)
     char exe[144];
     HWND main;
 
+    if (LangRes() == NULL)
+    {
+        MessageBox(owner, LANG_MISSING_MSG, "QuadDesk", MB_OK | MB_ICONSTOP);
+        return;
+    }
     ExePath(exe, sizeof(exe));
     SettingsLoad(&s, exe);
     Ctl3dStart(g_hInst);
@@ -126,6 +135,7 @@ LONG CALLBACK _export CPlApplet(HWND hwndCPl, UINT msg, LPARAM lParam1, LPARAM l
         ni->szHelpFile[0] = '\0';
         return 0L;
     case CPL_INIT:
+        LangLoad(g_hInst);              /* texts, from next to the CPL */
         return 1L;
     case CPL_GETCOUNT:
         return 1L;
@@ -139,9 +149,11 @@ LONG CALLBACK _export CPlApplet(HWND hwndCPl, UINT msg, LPARAM lParam1, LPARAM l
     case CPL_DBLCLK:
         OpenPreferences(hwndCPl);
         return 0L;
+    case CPL_EXIT:
+        LangFree();
+        return 0L;
     case CPL_SELECT:
     case CPL_STOP:
-    case CPL_EXIT:
         return 0L;
     }
     return 1L;                          /* not handled */

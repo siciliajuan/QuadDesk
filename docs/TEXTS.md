@@ -4,8 +4,7 @@ Source for the language DLLs `QDESKEN.DLL` and `QDESKES.DLL` (D-126,
 D-127). Every text the user can see is here. `&` marks the access key
 (underlined letter); `%d` and `%s` are filled in by the program.
 
-Status: **proposal for review** (milestone 4, part C). Items marked ❓
-need a decision.
+Status: **approved** and in v0.5 (D-137, D-139).
 
 Spanish terms follow the Spanish edition of Windows 3.1: *Aceptar*,
 *Cancelar*, *Mayús*, *Supr*, *Re Pág*, *Av Pág*, *Panel de control*,
@@ -20,7 +19,7 @@ Spanish terms follow the Spanish edition of Windows 3.1: *Aceptar*,
 | M3 | `&Help` | `Ay&uda` | Spanish Windows 3.1 uses *Ay&uda* |
 | M4 | `&Contents` | `&Contenido` | Greyed until v0.6 |
 | M5 | `&Search for Help On...` | `&Buscar ayuda sobre...` | Greyed until v0.6 |
-| M6 | `&How to Use Help` | `C&ómo usar la Ayuda` | Greyed until v0.6 |
+| M6 | `&How to Use Help` | `Có&mo usar la Ayuda` | Greyed until v0.6; access key m, not ó (D-139) |
 | M7 | `&About QuadDesk...` | `&Acerca de QuadDesk...` | Also in the pager's system menu |
 
 ## 2. Pager window
@@ -30,7 +29,6 @@ Spanish terms follow the Spanish edition of Windows 3.1: *Aceptar*,
 | P1 | `Desktop %d` | `Escritorio %d` | Cell label |
 | P2 | `Windows on desktop %d (%d):` | `Ventanas del escritorio %d (%d):` | |
 | P3 | `Minimized applications (%d):` | `Aplicaciones minimizadas (%d):` | |
-| P4 | `Arrows` | `flechas` | Status bar: `Ctrl+Alt+Shift+Arrows` / `Ctrl+Alt+Mayús+flechas` |
 
 ## 3. "Move to Desktop" in every window's system menu
 
@@ -103,9 +101,7 @@ Spanish messages use *usted* (*Elija*), as Windows 3.1 does.
 | A3 | `Copyright © 2026 Juan Sicilia` | `Copyright © 2026 Juan Sicilia` | |
 | A4 | `Released under the MIT License.` | `Publicado con la licencia MIT.` | The About box is reviewed in v0.6 (D-069) |
 
-## 7. Status bar (D-129, D-136)
+## 7. Status bar
 
-`Ctrl+Alt+Shift+Arrows` / `Ctrl+Alt+Mayús+flechas` (with the real
-modifiers) when the four arrow shortcuts share their modifiers; otherwise
-only the show/hide shortcut, with no label, e.g. `Ctrl+Alt+Shift+Space` /
-`Ctrl+Alt+Mayús+Espacio`. Both fit in its 170 px.
+Removed (D-138): the pager has no status bar; its space went to bigger
+cells (96×72).

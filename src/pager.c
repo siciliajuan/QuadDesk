@@ -6,13 +6,14 @@
  *
  *   +---------------------------+
  *   | Options  Help             |   menu bar
- *   | [Desktop 1] [Desktop 2]   |   2x2 grid of 80x60 cells; each cell is
+ *   | [Desktop 1] [Desktop 2]   |   2x2 grid of 96x72 cells; each cell is
  *   | [Desktop 3] [Desktop 4]   |   the whole screen to scale
  *   | Windows on desktop N (X): |
  *   | [ list, 5 rows          ] |   windows of the active desktop, or of
  *   |                           |   the cell under the mouse
- *   | [Ctrl+Alt+Shift+Arrows  ] |   status bar
- *   +---------------------------+
+ *   | Minimized applications:   |
+ *   | [ list, 3 rows          ] |   on every desktop
+ *   +---------------------------+   (no status bar since D-138)
  *
  * When minimized it draws a live icon: the same 2x2 grid in 32x32 with the
  * active desktop in navy. A desktop with a pending dialog blinks (inverted
@@ -29,6 +30,7 @@
 #include <string.h>
 #include "qdcore.h"
 #include "settings.h"
+#include "lang.h"
 
 extern QDSETTINGS g_set;
 
@@ -36,8 +38,8 @@ extern QDSETTINGS g_set;
 
 #define MARGIN      10
 #define GAP         8
-#define CELL_W      80          /* thumbnail: the screen to scale */
-#define CELL_H      60
+#define CELL_W      96          /* thumbnail: the screen to scale, 4:3 */
+#define CELL_H      72          /* (80x60 until D-138)                  */
 #define LABEL_H     15          /* "Desktop N" strip, line included */
 #define CELL_OW     (CELL_W + 4)            /* outer size, frame included */
 #define CELL_OH     (LABEL_H + CELL_H + 4)
@@ -53,9 +55,7 @@ extern QDSETTINGS g_set;
 #define MINHDR_Y    (LIST_Y + LIST_H + 6)
 #define MINLIST_Y   (MINHDR_Y + HEADER_H + 3)
 #define MINLIST_H   (MIN_ROWS * ITEM_H + 2)
-#define STATUS_Y    (MINLIST_Y + MINLIST_H + 8)
-#define STATUS_H    18
-#define CLIENT_H    (STATUS_Y + STATUS_H + 8)
+#define CLIENT_H    (MINLIST_Y + MINLIST_H + 8)   /* no status bar (D-138) */
 
 #define ID_LIST     200
 #define ID_MINLIST  201
@@ -94,7 +94,6 @@ void PagerSetActive(BOOL active)
 
 static HWND    g_hwndList, g_hwndMinList;
 static HFONT   g_fontBold, g_fontNormal;
-static char    g_hint[48];              /* status bar: navigation shortcuts */
 static HDC     g_memDC;                 /* for drawing 16x16 icons */
 static HBITMAP g_memBmp, g_memOld;
 static int     g_hover   = -1;          /* cell under the mouse, or -1 */
@@ -673,7 +672,7 @@ static void PaintCell(HDC hdc, int desk)
     SetRect(&lr, rc.left + 2, rc.top + 2, rc.left + 2 + CELL_W, rc.top + 2 + LABEL_H);
     FillSolid(hdc, lr.left, lr.top, lr.right, lr.bottom - 1, active ? ActiveColour() : GREY);
     FillSolid(hdc, lr.left, lr.bottom - 1, lr.right, lr.bottom, RGB(0, 0, 0));
-    wsprintf(text, "Desktop %d", desk + 1);
+    wsprintf(text, Str(IDS_DESKTOP), desk + 1);
     old = SelectObject(hdc, g_fontBold);
     SetBkMode(hdc, TRANSPARENT);
     SetTextColor(hdc, active ? ActiveText() : RGB(0, 0, 0));
@@ -757,29 +756,17 @@ void PagerPaint(HWND hwnd)
 
     /* List header, drawn with an opaque background in one go so the text
        never disappears while it changes. */
-    wsprintf(text, "Windows on desktop %d (%d):", ListDesk() + 1, g_listCount);
+    wsprintf(text, Str(IDS_WINLIST), ListDesk() + 1, g_listCount);
     old = SelectObject(hdc, g_fontBold);
     SetBkMode(hdc, OPAQUE);
     SetBkColor(hdc, GREY);
     SetTextColor(hdc, RGB(0, 0, 0));
     SetRect(&rc, 0, GRID_BOTTOM, CLIENT_W, LIST_Y);
     ExtTextOut(hdc, MARGIN, HEADER_Y + 1, ETO_OPAQUE, &rc, text, lstrlen(text), NULL);
-    wsprintf(text, "Minimized applications (%d):", g_minCount);
+    wsprintf(text, Str(IDS_MINLIST), g_minCount);
     SetRect(&rc, 0, LIST_Y + LIST_H, CLIENT_W, MINLIST_Y);
     ExtTextOut(hdc, MARGIN, MINHDR_Y + 1, ETO_OPAQUE, &rc, text, lstrlen(text), NULL);
     SetBkMode(hdc, TRANSPARENT);
-
-    /* Status bar: a sunken panel with the shortcut hint */
-    SetRect(&rc, MARGIN, STATUS_Y, CLIENT_W - MARGIN, STATUS_Y + STATUS_H);
-    FillSolid(hdc, rc.left, rc.top, rc.right, rc.bottom, GREY);
-    FillSolid(hdc, rc.left, rc.top, rc.right, rc.top + 1, DARKGREY);
-    FillSolid(hdc, rc.left, rc.top, rc.left + 1, rc.bottom, DARKGREY);
-    FillSolid(hdc, rc.left, rc.bottom - 1, rc.right, rc.bottom, RGB(255, 255, 255));
-    FillSolid(hdc, rc.right - 1, rc.top, rc.right, rc.bottom, RGB(255, 255, 255));
-    SelectObject(hdc, g_fontNormal);
-    rc.left += 6;
-    DrawText(hdc, g_hint, -1, &rc,
-             DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
 
     SelectObject(hdc, old);
     EndPaint(hwnd, &ps);
@@ -864,12 +851,9 @@ void PagerToggle(void)
 
 static void About(void)
 {
-    MessageBox(g_hwndMain,
-               APP_NAME " " APP_VERSION "\n\n"
-               "Virtual desktops for Windows 3.1\n\n"
-               "Copyright \xA9 2026 Juan Sicilia\n"
-               "Released under the MIT License.",
-               "About " APP_NAME, MB_OK | MB_ICONINFORMATION);
+    char text[300];
+    wsprintf(text, Str(IDS_ABOUT_TEXT), (LPSTR)APP_NAME, (LPSTR)APP_VERSION);
+    MessageBox(g_hwndMain, text, Str(IDS_ABOUT_TITLE), MB_OK | MB_ICONINFORMATION);
 }
 
 /* Double click in the window list: like Switch To in the Task List
@@ -926,14 +910,14 @@ static HMENU BuildMenu(void)
     HMENU opts = CreatePopupMenu();
     HMENU help = CreatePopupMenu();
 
-    AppendMenu(opts, MF_STRING, IDM_PREFS, "&Preferences...");
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_CONTENTS, "&Contents");
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_SEARCH, "&Search for Help On...");
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_HOWTO, "&How to Use Help");
+    AppendMenu(opts, MF_STRING, IDM_PREFS, Str(IDS_M_PREFS));
+    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_CONTENTS, Str(IDS_M_CONTENTS));
+    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_SEARCH, Str(IDS_M_SEARCH));
+    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_HOWTO, Str(IDS_M_HOWTO));
     AppendMenu(help, MF_SEPARATOR, 0, NULL);
-    AppendMenu(help, MF_STRING, IDM_ABOUT, "&About " APP_NAME "...");
-    AppendMenu(bar, MF_POPUP, (UINT)opts, "&Options");
-    AppendMenu(bar, MF_POPUP, (UINT)help, "&Help");
+    AppendMenu(help, MF_STRING, IDM_ABOUT, Str(IDS_M_ABOUT));
+    AppendMenu(bar, MF_POPUP, (UINT)opts, Str(IDS_M_OPTIONS));
+    AppendMenu(bar, MF_POPUP, (UINT)help, Str(IDS_M_HELP));
     return bar;
 }
 
@@ -944,36 +928,6 @@ static HFONT MakeFont(int weight)
                       VARIABLE_PITCH | FF_SWISS, "MS Sans Serif");
 }
 
-/* Status bar hint, from the shortcuts: "Ctrl+Alt+Shift+Arrows" when the
-   four navigation shortcuts are the arrow keys with the same modifiers;
-   otherwise the show/hide shortcut alone, with no label (D-129, D-136). */
-void PagerSettingsChanged(void)
-{
-    WORD mods = g_set.key[QD_UP] >> 8;
-    BOOL same = (g_set.key[QD_UP] & 0xFF) == VK_UP &&
-                (g_set.key[QD_DOWN] & 0xFF) == VK_DOWN &&
-                (g_set.key[QD_LEFT] & 0xFF) == VK_LEFT &&
-                (g_set.key[QD_RIGHT] & 0xFF) == VK_RIGHT &&
-                (g_set.key[QD_DOWN] >> 8) == mods &&
-                (g_set.key[QD_LEFT] >> 8) == mods &&
-                (g_set.key[QD_RIGHT] >> 8) == mods;
-
-    g_hint[0] = '\0';
-    if (same)
-    {
-        if (mods & QD_MOD_CTRL)  lstrcat(g_hint, "Ctrl+");
-        if (mods & QD_MOD_ALT)   lstrcat(g_hint, "Alt+");
-        if (mods & QD_MOD_SHIFT) lstrcat(g_hint, "Shift+");
-        lstrcat(g_hint, "Arrows");
-    }
-    else
-    {
-        ShortcutText(g_set.key[QD_SHOW], g_hint);
-    }
-    if (g_hwndMain)
-        InvalidateRect(g_hwndMain, NULL, FALSE);
-}
-
 BOOL PagerCreate(HWND hwnd)
 {
     HMENU sys;
@@ -982,10 +936,9 @@ BOOL PagerCreate(HWND hwnd)
     SetMenu(hwnd, BuildMenu());
     sys = GetSystemMenu(hwnd, FALSE);
     AppendMenu(sys, MF_SEPARATOR, 0, NULL);
-    AppendMenu(sys, MF_STRING, IDM_PREFS, "&Preferences...");
-    AppendMenu(sys, MF_STRING, IDM_ABOUT, "&About " APP_NAME "...");
+    AppendMenu(sys, MF_STRING, IDM_PREFS, Str(IDS_M_PREFS));
+    AppendMenu(sys, MF_STRING, IDM_ABOUT, Str(IDS_M_ABOUT));
 
-    PagerSettingsChanged();
     g_fontBold   = MakeFont(FW_BOLD);
     g_fontNormal = MakeFont(FW_NORMAL);
 

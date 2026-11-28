@@ -20,29 +20,30 @@
 #include <string.h>
 #include <stdlib.h>
 #include "settings.h"
+#include "lang.h"
 
 typedef struct
 {
     UINT   vk;
-    LPCSTR ini;     /* name in QUADDESK.INI (never translated) */
-    LPCSTR label;   /* name shown in the dialog                */
+    LPCSTR ini;     /* name in QUADDESK.INI (never translated); the name
+                       shown is the text IDS_KEY + index (lang.h) */
 } KEYDEF;
 
 #define VK_0 0x30
 #define VK_A 0x41
 
 static KEYDEF g_keyDefs[] = {
-    { VK_UP,     "Up",       "Up Arrow"    },
-    { VK_DOWN,   "Down",     "Down Arrow"  },
-    { VK_LEFT,   "Left",     "Left Arrow"  },
-    { VK_RIGHT,  "Right",    "Right Arrow" },
-    { VK_SPACE,  "Space",    "Space"       },
-    { VK_HOME,   "Home",     "Home"        },
-    { VK_END,    "End",      "End"         },
-    { VK_PRIOR,  "PageUp",   "Page Up"     },
-    { VK_NEXT,   "PageDown", "Page Down"   },
-    { VK_INSERT, "Insert",   "Insert"      },
-    { VK_DELETE, "Delete",   "Delete"      },
+    { VK_UP,     "Up"       },
+    { VK_DOWN,   "Down"     },
+    { VK_LEFT,   "Left"     },
+    { VK_RIGHT,  "Right"    },
+    { VK_SPACE,  "Space"    },
+    { VK_HOME,   "Home"     },
+    { VK_END,    "End"      },
+    { VK_PRIOR,  "PageUp"   },
+    { VK_NEXT,   "PageDown" },
+    { VK_INSERT, "Insert"   },
+    { VK_DELETE, "Delete"   },
     /* A-Z, 0-9 and F1-F12 are generated: see KeyVk() */
 };
 #define NUM_NAMED (sizeof(g_keyDefs) / sizeof(g_keyDefs[0]))
@@ -89,7 +90,7 @@ static LPCSTR KeyName(int i, BOOL ini)
     if (i < 0)
         return "";
     if (i < (int)NUM_NAMED)
-        return ini ? g_keyDefs[i].ini : g_keyDefs[i].label;
+        return ini ? g_keyDefs[i].ini : Str(IDS_KEY + i);
     vk = KeyVk(i);
     if (vk >= VK_F1)
         wsprintf(buf, "F%d", vk - VK_F1 + 1);
@@ -107,10 +108,24 @@ static void Compose(WORD key, char *buf, BOOL ini)
 {
     WORD mods = key >> 8;
 
+    /* INI files always use the English names; the screen, the language
+       DLL's (Shift is "Mayús" in Spanish). */
     buf[0] = '\0';
-    if (mods & QD_MOD_CTRL)  lstrcat(buf, "Ctrl+");
-    if (mods & QD_MOD_ALT)   lstrcat(buf, "Alt+");
-    if (mods & QD_MOD_SHIFT) lstrcat(buf, "Shift+");
+    if (mods & QD_MOD_CTRL)
+    {
+        lstrcat(buf, ini ? "Ctrl" : Str(IDS_MOD_CTRL));
+        lstrcat(buf, "+");
+    }
+    if (mods & QD_MOD_ALT)
+    {
+        lstrcat(buf, ini ? "Alt" : Str(IDS_MOD_ALT));
+        lstrcat(buf, "+");
+    }
+    if (mods & QD_MOD_SHIFT)
+    {
+        lstrcat(buf, ini ? "Shift" : Str(IDS_MOD_SHIFT));
+        lstrcat(buf, "+");
+    }
     lstrcat(buf, KeyName(KeyIndex(key & 0xFF), ini));
 }
 

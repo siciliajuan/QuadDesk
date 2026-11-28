@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.5 - Milestone 4: preferences, Control Panel and languages (unreleased)
+## v0.5 - Preferences, Control Panel and languages (2026-11-28)
 
 - Preferences dialog (Options > Preferences, or the system menu of the
   pager and its icon): the five shortcuts, "Show icon" and "Start QuadDesk
@@ -14,7 +14,12 @@
 - 3D look for the dialog and messages when CTL3D.DLL is installed.
 - QDESK.CPL: the same Preferences in the Control Panel, also with
   QuadDesk closed or hidden; a running QuadDesk applies the changes at once.
-- The pager's status bar follows the shortcuts.
+- The pager is wider, with bigger cells (96×72 instead of 80×60), and has
+  no status bar.
+- English and Spanish: every text is in QDESKEN.DLL or QDESKES.DLL, chosen
+  from the Windows language (sLanguage in WIN.INI); English if the Spanish
+  DLL is missing.
+- The Control Panel applet is QDESK.CPL.
 
 ## v0.4 - Moving windows (2026-11-28)
 

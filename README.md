@@ -3,7 +3,7 @@
 A virtual desktop manager for **Windows 3.1**, designed for 640×480 and for
 retro computing enthusiasts.
 
-> **Status:** in development. v0.4 (moving windows) released; next, v0.5 (preferences, Control Panel and languages).
+> **Status:** in development. v0.5 (preferences, Control Panel and languages) released; next, v0.6 (help, readme and setup).
 
 ## What it does
 
@@ -55,8 +55,13 @@ DOS or Windows, with `%WATCOM%\BINW` in the `PATH`:
 BUILD
 ```
 
-The output goes to `build/`: `QUADDESK.EXE` and `QDHOOK.DLL`, which must be
-kept in the same directory.
+The output goes to `build/`: `QUADDESK.EXE`, `QDHOOK.DLL`, `QDESK.CPL`,
+`QDESKEN.DLL` and `QDESKES.DLL`, which must be kept in the same directory
+(plus the test tools `QDQA.EXE` and `QDCPLT.EXE`).
+
+Until the setup program arrives (v0.6), the Control Panel applet is
+registered by hand: in `CONTROL.INI`, section `[MMCPL]`, add
+`QuadDesk=C:\QUADDESK\QDESK.CPL` (the real path).
 
 ## Project layout
 
@@ -65,6 +70,7 @@ src/        C sources
 docs/       design specification (DESIGN.md) and decision log (DECISIONS.md)
 tests/      manual test guides for each milestone, the full QA plan (QA.TXT)
             and the QDQA.EXE QA tool (tests/qdqa)
+tools/      mklang.py: generates the language resources from docs/TEXTS.md
 build.sh    build script for Linux and macOS
 BUILD.BAT   build script for DOS and Windows
 ```

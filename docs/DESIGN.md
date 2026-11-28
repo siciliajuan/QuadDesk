@@ -110,8 +110,8 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
 
 ## 4. Pager window
 
-- **Fixed size** at any resolution: each desktop cell is **80×60 px** and
-  represents the whole screen to scale. [decided]
+- **Fixed size** at any resolution: each desktop cell is **96×72 px** (4:3,
+  80×60 until D-138) and represents the whole screen to scale. [decided]
 - **Menu bar:** `Options` → `Preferences...`; `Help` → `Contents`,
   `Search for Help On...`, `How to Use Help`, separator,
   `About QuadDesk...`. F1 opens the help. [decided]
@@ -180,7 +180,8 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
     the list goes back to the active desktop when the mouse leaves the
     cells; in the minimized list it restores the application on the
     current desktop. [decided — D-077, D-096]
-- **Status bar:** only the shortcut hint (`Ctrl+Alt+Shift+Arrows`, localized).
+- **No status bar** (D-138): its space went to bigger cells, so the Spanish
+  texts fit. Until then it showed the navigation shortcut hint.
   [decided]
 - The pager is **not always on top**; it can be covered by other windows.
   [decided]
@@ -315,11 +316,8 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   Ctrl+Alt+Shift+Up reaches the active application (D-131). [decided]
 - Unchecking "Show icon" while QuadDesk is minimized hides the icon as
   soon as OK is pressed (D-131). [decided]
-- Pager status bar: "Ctrl+Alt+Shift+Arrows" (with the real modifiers)
-  when the four navigation shortcuts are the arrows with the same
-  modifiers; otherwise only the show/hide shortcut, with no label
-  (D-129, D-136).
-  [decided]
+- The pager has no status bar any more (D-138; D-129 and D-136 no longer
+  apply). [decided]
 - Groups: [decided]
   1. **Shortcuts:** Up, Down, Left, Right, Show/hide QuadDesk. Each row has
      `Ctrl`, `Alt`, `Shift` checkboxes and a key drop-down list (Windows 3.1
@@ -376,6 +374,12 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   not start (D-127). [decided]
 - The Spanish texts are proposed by Claude as a table, reviewed by Juan,
   then added (D-127). [decided]
+- The approved texts are in `docs/TEXTS.md`; `tools/mklang.py` generates
+  `src/qdesken.rc` and `src/qdeskes.rc` from them (Windows ANSI). The DLLs
+  are loaded by full path from the directory of QUADDESK.EXE or QDESK.CPL.
+  QDESK.CPL keeps its Control Panel name and description in both
+  languages, because Control Panel reads them from the CPL itself (D-137).
+  [decided]
 
 ## 11. Files
 
@@ -384,7 +388,7 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
 | `QUADDESK.EXE` | Main program |
 | `QDHOOK.DLL` | System hooks (keyboard, CBT, mouse) |
 | `QDESK.CPL` | Control Panel applet (not QUADDESK.CPL: D-134) |
-| `QDESKEN.DLL` / `QDESKES.DLL` | English / Spanish resources |
+| `QDESKEN.DLL` / `QDESKES.DLL` | English / Spanish texts and the Preferences dialog |
 | `QUADDESK.HLP` / `QDESK_ES.HLP` | English / Spanish help |
 | `QUADDESK.INI` | Settings |
 | `QDUNINST.EXE` | Uninstaller |
@@ -511,7 +515,7 @@ here first. [decided — D-063 to D-067]
   `QuadDesk [N]`.
 
 **2 — Pager (v0.2)**
-- Pager window as in section 4: fixed size, 2×2 grid of 80×60 cells,
+- Pager window as in section 4: fixed size, 2×2 grid of 80×60 cells (96×72 since v0.5, D-138),
   thumbnails with application icons (32, 16 or empty), click a cell to
   switch, window list with counter, 5 rows, scrollbar and hover, status bar.
 - One 100 ms timer plus CBT events for refreshing; repaint only on change.
@@ -539,7 +543,7 @@ here first. [decided — D-063 to D-067]
 - Fix: a click on a title bar without moving must not leave a "moving"
   state.
 
-**4 — Preferences, CPL and languages (v0.5)**
+**4 — Preferences, CPL and languages (v0.5)** — done (tests/HITO4.TXT)
 - Preferences dialog (section 8), configurable shortcuts, "Show icon"
   (hidden mode and its warning), start with Windows. No sound option
   (D-122).
@@ -551,6 +555,8 @@ here first. [decided — D-063 to D-067]
   (section 10).
 
 **5 — Help, readme and setup (v0.6)**
+- Opening QuadDesk while it is running shows the running one, instead of
+  the "already running" message (D-140).
 - Review the About box (D-069).
 - WinHelp help in both languages, enabling the greyed help entries and F1.
 - `README.TXT` and `LEAME.TXT`.
@@ -569,5 +575,5 @@ issues to revisit").
 | 2 — Pager (v0.2) | **Done.** All tests (tests/HITO2.TXT) passed on the real 486 on 2026-11-26. UI texts in English only. |
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
-| 4 — Preferences, CPL, languages (v0.5) | In progress: parts A and B passed on the real 486 on 2026-11-28 (HITO4.TXT tests 1 to 15, QA.TXT); part C (languages) next |
+| 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
 | 5 — Help, readme, setup (v0.6) | Not started |

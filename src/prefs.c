@@ -7,14 +7,12 @@
 #include <windows.h>
 #include "settings.h"
 #include "prefs.h"
+#include "lang.h"
 
 #define NUM_ROWS 5
 
 /* Dialog row -> shortcut (rows: Up, Down, Left, Right, Show/hide). */
 static const int g_rowKey[NUM_ROWS] = { QD_UP, QD_DOWN, QD_LEFT, QD_RIGHT, QD_SHOW };
-static LPCSTR g_rowName[NUM_ROWS] = {
-    "Up", "Down", "Left", "Right", "Show/hide QuadDesk"
-};
 
 static QDSETTINGS *g_s;            /* values being edited */
 
@@ -47,7 +45,7 @@ static BOOL Reserved(WORD key)
    the row and FALSE. */
 static BOOL Validate(HWND dlg)
 {
-    char msg[200], text[40];
+    char msg[300], text[48], name[48], name2[48];
     WORD k[NUM_ROWS];
     int r, q;
 
@@ -58,20 +56,17 @@ static BOOL Validate(HWND dlg)
     {
         msg[0] = '\0';
         ShortcutText(k[r], text);
+        lstrcpy(name, Str(IDS_ROW + r));
         if ((k[r] >> 8 & (QD_MOD_CTRL | QD_MOD_ALT)) == 0)
-            wsprintf(msg, "The shortcut for \"%s\" must include at least one of Ctrl or Alt.",
-                     (LPSTR)g_rowName[r]);
+            wsprintf(msg, Str(IDS_E_NOMOD), (LPSTR)name);
         else if (Reserved(k[r]))
-            wsprintf(msg, "%s is reserved by Windows.\n\n"
-                     "Choose another shortcut for \"%s\".",
-                     (LPSTR)text, (LPSTR)g_rowName[r]);
+            wsprintf(msg, Str(IDS_E_RESERVED), (LPSTR)text, (LPSTR)name);
         else
             for (q = 0; q < r; q++)
                 if (k[q] == k[r])
                 {
-                    wsprintf(msg, "%s is used for \"%s\" and for \"%s\".\n\n"
-                             "Each shortcut must be different.",
-                             (LPSTR)text, (LPSTR)g_rowName[q], (LPSTR)g_rowName[r]);
+                    lstrcpy(name2, Str(IDS_ROW + q));
+                    wsprintf(msg, Str(IDS_E_DUP), (LPSTR)text, (LPSTR)name2, (LPSTR)name);
                     break;
                 }
         if (msg[0])
@@ -88,12 +83,10 @@ static BOOL Validate(HWND dlg)
    again (DESIGN.md section 7). */
 static void ShowIconWarning(HWND dlg)
 {
-    char msg[300], text[40];
+    char msg[300], text[48];
 
     ShortcutText(RowShortcut(dlg, 4), text);
-    wsprintf(msg, "Without an icon, QuadDesk can only be shown with the "
-             "shortcut %s.\n\nWhile it is hidden, the preferences are only "
-             "available in the Control Panel.", (LPSTR)text);
+    wsprintf(msg, Str(IDS_E_NOICON), (LPSTR)text);
     if (MessageBox(dlg, msg, "QuadDesk", MB_OKCANCEL | MB_ICONEXCLAMATION) != IDOK)
         CheckDlgButton(dlg, IDC_SHOWICON, 1);
 }
@@ -163,7 +156,8 @@ BOOL PrefsDialog(HINSTANCE hInst, HWND owner, QDSETTINGS *s)
     int ok;
 
     g_s = &work;
-    ok = DialogBox(hInst, MAKEINTRESOURCE(DLG_PREFS), owner, (DLGPROC)proc);
+    /* The template comes from the language DLL; the code from hInst. */
+    ok = DialogBox(LangRes(), MAKEINTRESOURCE(DLG_PREFS), owner, (DLGPROC)proc);
     FreeProcInstance(proc);
     if (ok == TRUE)
         *s = work;

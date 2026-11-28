@@ -63,7 +63,6 @@ int     PagerCellAtScreen(POINT pt, HWND dragged);   /* drop target: cell or -1 
 BOOL    PagerCommand(WPARAM id, LPARAM lParam); /* menus and the list     */
 void    MinimizePager(void);           /* icon, or hidden ("Show icon" off)  */
 void    OpenPreferences(void);
-void    PagerSettingsChanged(void);    /* shortcuts changed: repaint hint    */
 void    PagerToggle(void);             /* Ctrl+Alt+Shift+Space              */
 void    PagerSetActive(BOOL active);   /* WM_ACTIVATE of the pager          */
 void    PagerMeasureItem(MEASUREITEMSTRUCT FAR *mis);

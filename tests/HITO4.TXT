@@ -1,13 +1,14 @@
 QUADDESK - PRUEBA DEL HITO 4 (PREFERENCIAS, CPL E IDIOMAS, v0.5)
 ================================================================
 
-El hito se prueba en tres partes. La parte A (pruebas 1 a 8) ya pasó en
-el 486 el 28/11/2026; la parte B empieza en la prueba 9.
+El hito se prueba en tres partes. Las partes A (pruebas 1 a 8) y B
+(pruebas 9 a 15) ya pasaron en el 486 el 28/11/2026; la parte C (idiomas)
+empieza en la prueba 16.
 
 Sustituye QUADDESK.EXE y QDHOOK.DLL, y copia QDESK.CPL en el mismo
-directorio. Borra el QUADDESK.CPL de pruebas anteriores (el CPL se llama
-ahora QDESK.CPL) y cambia su línea en CONTROL.INI. Los textos están
-todavía en inglés: el español llega en la parte C.
+directorio, junto con QDESKEN.DLL y QDESKES.DLL (los textos). Borra el
+QUADDESK.CPL de pruebas anteriores (el CPL se llama ahora QDESK.CPL) y
+cambia su línea en CONTROL.INI. Reinicia Windows antes de empezar.
 
 Para volver a los valores por defecto en cualquier momento: cierra
 QuadDesk y borra QUADDESK.INI del directorio de Windows (C:\WINDOWS).
@@ -41,13 +42,9 @@ PRUEBA 2 - CAMBIAR ATAJOS
      - Sin reiniciar: Ctrl+Alt+flechas cambian de escritorio.
      - Ctrl+Alt+Shift+flechas ya no cambian de escritorio: llegan a la
        aplicación activa como teclas normales.
-     - La barra de estado del pager dice "Ctrl+Alt+Arrows".
-  2. Cambia solo "Up" a Ctrl+Alt+Shift+Up Arrow.
-     - Las cuatro ya no son iguales: la barra de estado muestra solo el
-       atajo de mostrar/ocultar, sin etiqueta: "Ctrl+Alt+Shift+Space".
-  3. Show/hide: Ctrl+Alt+Q. OK.
+  2. Show/hide: Ctrl+Alt+Q. OK.
      - Ctrl+Alt+Q muestra y oculta QuadDesk como antes el Espacio.
-  4. Los modificadores tienen que ser exactos: con Ctrl+Alt+Q,
+  3. Los modificadores tienen que ser exactos: con Ctrl+Alt+Q,
      Ctrl+Alt+Shift+Q no hace nada.
 
 
@@ -162,7 +159,7 @@ PRUEBA 10 - CON QUADDESK EN MARCHA
        QuadDesk; Ctrl+Alt+Shift+Espacio ya no.
      - Abre Preferences desde el pager: muestra Ctrl+Alt+Q.
   2. Cambia las cuatro flechas a Ctrl+Alt desde el Panel de control.
-     - La barra de estado del pager pasa a "Ctrl+Alt+Arrows".
+     - Ctrl+Alt+flechas cambian de escritorio al momento.
   3. Cancel en el Panel de control.
      - No cambia nada.
 
@@ -211,7 +208,121 @@ PRUEBA 14 - PANEL DE CONTROL Y QUADDESK A LA VEZ
      - QuadDesk usa el atajo nuevo al momento.
 
 
-PRUEBA 15 - REGRESIÓN
+PRUEBA 15B - EL PAGER MÁS GRANDE (SIN BARRA DE ESTADO)
+------------------------------------------------------
+  Desde la v0.5 el pager no tiene barra de estado y sus celdas miden
+  96x72 en vez de 80x60 (misma proporción).
+  1. Abre QuadDesk.
+     - El pager es algo más ancho y de la misma altura; debajo de la
+       lista de minimizadas ya no hay barra de estado.
+     - Cabe entero en la pantalla a 640x480.
+  2. Las miniaturas.
+     - Más grandes, con la misma proporción que la pantalla; los iconos
+       de 32x32 salen en ventanas más pequeñas que antes.
+  3. Repite rápido lo básico del pager: clic en celdas, paso del ratón
+     (la lista cambia), doble clic en la lista, arrastrar una ventana a
+     una celda.
+     - Todo funciona igual, en todo el área de cada celda.
+
+
+PARTE C - IDIOMAS (QDESKEN.DLL Y QDESKES.DLL)
+=============================================
+
+El idioma sale de WIN.INI, sección [intl], línea sLanguage: "esp" o "esn"
+es español; cualquier otro valor, inglés. QuadDesk lo lee al arrancar
+y el Panel de control, al abrirse.
+
+Para pasar a español: en C:\WINDOWS\WIN.INI, dentro de [intl], pon
+sLanguage=esp (apunta antes el valor que hubiera, para dejarlo luego).
+Cierra QuadDesk y el Panel de control, y vuelve a abrirlos.
+
+
+PRUEBA 16 - QUADDESK EN ESPAÑOL
+-------------------------------
+  1. El pager.
+     - Menús "Opciones" (Preferencias...) y "Ayuda" (Contenido, Buscar
+       ayuda sobre..., Cómo usar la Ayuda, Acerca de QuadDesk...).
+     - Celdas "Escritorio 1" a "Escritorio 4".
+     - "Ventanas del escritorio N (X):" y "Aplicaciones minimizadas (Y):".
+     - Los encabezados se leen enteros, sin cortarse, también con 10 o
+       más ventanas en un escritorio ("Ventanas del escritorio 1 (12):").
+     - Las tildes se ven bien (Cómo).
+  2. Ayuda > Acerca de QuadDesk...
+     - Título "Acerca de QuadDesk", "Escritorios virtuales para
+       Windows 3.1", "Publicado con la licencia MIT."
+  3. El menú de sistema del pager (y el de su icono).
+     - "Preferencias..." y "Acerca de QuadDesk...".
+  4. El menú de sistema de otra ventana (el Bloc de notas).
+     - "Mover al escritorio" con "Escritorio 1" a "Escritorio 4".
+     - Con el teclado: Alt+Espacio, E, 2 lo manda al escritorio 2 (la E
+       subrayada; la M es de "Mover").
+  5. Abre QuadDesk otra vez estando ya abierto.
+     - "QuadDesk ya está en marcha."
+
+
+PRUEBA 17 - PREFERENCIAS EN ESPAÑOL
+-----------------------------------
+  1. Opciones > Preferencias...
+     - Título "Preferencias de QuadDesk"; grupos "Teclas de acceso
+       rápido", "Al minimizar" e "Inicio"; casillas Ctrl, Alt y Mayús;
+       "Mostrar el icono", "Iniciar QuadDesk al arrancar Windows";
+       botones "Aceptar" y "Cancelar".
+     - Nada aparece cortado (sobre todo "Mostrar/ocultar:" y "Flecha
+       izquierda" en la lista) y el diálogo cabe a 640x480.
+     - Teclas: Flecha arriba, Flecha abajo, Flecha izquierda, Flecha
+       derecha, Espacio, Inicio, Fin, Re Pág, Av Pág, Insert, Supr, A-Z,
+       0-9, F1-F12.
+  2. Teclas de acceso, ninguna repetida: Alt+A (Arriba), Alt+B (Abajo),
+     Alt+Z (Izquierda), Alt+D (Derecha), Alt+M (Mostrar/ocultar), Alt+O
+     (Mostrar el icono), Alt+I (Iniciar...).
+  3. Mensajes (como en la prueba 3):
+     - Sin Ctrl ni Alt: "El atajo de «Arriba» debe incluir al menos una
+       de estas teclas: Ctrl o Alt."
+     - Alt+Espacio: "Windows reserva Alt+Espacio. Elija otro atajo
+       para «...»."
+     - Repetido: "... está asignado a «...» y a «...». Cada atajo debe
+       ser distinto."
+  4. Desmarca "Mostrar el icono".
+     - "Sin icono, QuadDesk solo se podrá mostrar con el atajo
+       Ctrl+Alt+Mayús+Espacio. ..." Cancelar.
+  5. Abre QUADDESK.INI.
+     - Los nombres siguen en inglés (Ctrl+Alt+Shift+Up...): el fichero
+       vale en cualquier idioma.
+  Deja los atajos como estaban.
+
+
+PRUEBA 18 - PANEL DE CONTROL EN ESPAÑOL
+---------------------------------------
+  1. Abre el Panel de control y selecciona QuadDesk.
+     - Debajo del icono "QuadDesk"; en la barra de estado: "Atajos y
+       opciones de los escritorios virtuales de QuadDesk."
+  2. Ábrelo.
+     - El diálogo en español, igual que en la prueba 17.
+
+
+PRUEBA 19 - SI FALTAN LAS DLL DE IDIOMA
+---------------------------------------
+  Cierra QuadDesk y el Panel de control antes de cada paso.
+  1. Renombra QDESKES.DLL a QDESKES.XXX y abre QuadDesk (sigue
+     sLanguage=esp).
+     - QuadDesk sale en inglés, sin ningún error.
+  2. Renombra también QDESKEN.DLL a QDESKEN.XXX y abre QuadDesk.
+     - Mensaje en inglés: "QuadDesk cannot find its language files
+       (QDESKEN.DLL, QDESKES.DLL). Please reinstall QuadDesk." y no
+       arranca.
+  3. Con las dos renombradas, abre QuadDesk en el Panel de control.
+     - El mismo mensaje; el diálogo no se abre.
+  4. Devuelve los nombres QDESKES.DLL y QDESKEN.DLL.
+
+
+PRUEBA 20 - VUELTA AL INGLÉS
+----------------------------
+  1. En WIN.INI vuelve a poner el sLanguage que tenías (o borra la
+     línea). Cierra y abre QuadDesk y el Panel de control.
+     - Todo vuelve a estar en inglés, como en las pruebas 1 a 15.
+
+
+PRUEBA 21 - REGRESIÓN
 --------------------
   Con los atajos por defecto (borra QUADDESK.INI), repite QA.TXT, al
   menos las secciones 1, 3, 4, 7, 8 y 9, y las pruebas 1 y 4 de HITO3.TXT.
