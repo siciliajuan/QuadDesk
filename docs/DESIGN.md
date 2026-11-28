@@ -413,6 +413,10 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   Getting started, The pager, Switching desktops, Moving windows, The live
   icon and alerts, Preferences (one topic per group), Keyboard shortcuts,
   Troubleshooting, Installing and uninstalling. [decided]
+- Help sources: `tools/mkhelp.py` generates `src/help/QUADDESK.RTF`/`.HPJ`
+  and `QDESK_ES.RTF`/`.HPJ` (topic numbers in `src/helpids.h`), compiled on
+  the 486 with `HELP.BAT` and HC31. Preferences topics: one per group
+  (Shortcuts, When minimized, Start-up) plus an overview (D-142). [decided]
 - **Readme files:** `README.TXT` (English) and `LEAME.TXT` (Spanish), plain
   text in Windows ANSI. "Known issues": full-screen DOS sessions, Cascade /
   Tile / Arrange Icons, how to recover windows if QuadDesk fails. [decided]
@@ -576,4 +580,4 @@ issues to revisit").
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
-| 5 — Help, readme, setup (v0.6) | In progress (part A) |
+| 5 — Help, readme, setup (v0.6) | In progress (parts A and B in test) |

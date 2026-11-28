@@ -62,6 +62,19 @@ HINSTANCE LangRes(void)
     return g_res;
 }
 
+void LangHelp(HWND owner, HINSTANCE self, UINT cmd, DWORD data)
+{
+    char path[144], *p, *name;
+
+    GetModuleFileName(self, path, sizeof(path) - 13);
+    name = path;
+    for (p = path; *p; p++)
+        if (*p == '\\' || *p == ':')
+            name = p + 1;
+    lstrcpy(name, g_spanish ? "QDESK_ES.HLP" : "QUADDESK.HLP");
+    WinHelp(owner, path, cmd, data);
+}
+
 LPCSTR Str(UINT id)
 {
     char *buf = g_ring[g_next];

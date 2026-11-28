@@ -8,6 +8,7 @@
 #include "settings.h"
 #include "prefs.h"
 #include "lang.h"
+#include "helpids.h"
 
 #define NUM_ROWS 5
 
@@ -15,6 +16,24 @@
 static const int g_rowKey[NUM_ROWS] = { QD_UP, QD_DOWN, QD_LEFT, QD_RIGHT, QD_SHOW };
 
 static QDSETTINGS *g_s;            /* values being edited */
+static HINSTANCE   g_self;         /* QUADDESK.EXE or QDESK.CPL           */
+static BOOL        g_helpUsed;     /* WinHelp was opened from the dialog  */
+
+/* Help button: the topic of the group with the focus (D-142). */
+static void PrefsHelp(HWND dlg)
+{
+    int id = GetDlgCtrlID(GetFocus());
+    DWORD topic = IDH_PREFS;
+
+    if (id >= IDC_ROW(0) && id <= IDC_KEY(4))
+        topic = IDH_PREFS_KEYS;
+    else if (id == IDC_SHOWICON)
+        topic = IDH_PREFS_MIN;
+    else if (id == IDC_STARTUP)
+        topic = IDH_PREFS_START;
+    LangHelp(dlg, g_self, HELP_CONTEXT, topic);
+    g_helpUsed = TRUE;
+}
 
 static WORD RowShortcut(HWND dlg, int r)
 {
@@ -130,6 +149,10 @@ BOOL CALLBACK _export PrefsProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
                 ShowIconWarning(dlg);
             return TRUE;
 
+        case IDC_HELP:
+            PrefsHelp(dlg);
+            return TRUE;
+
         case IDOK:
             if (!Validate(dlg))
                 return TRUE;
@@ -137,10 +160,14 @@ BOOL CALLBACK _export PrefsProc(HWND dlg, UINT msg, WPARAM wParam, LPARAM lParam
                 g_s->key[g_rowKey[r]] = RowShortcut(dlg, r);
             g_s->showIcon = IsDlgButtonChecked(dlg, IDC_SHOWICON) != 0;
             g_s->startup  = IsDlgButtonChecked(dlg, IDC_STARTUP) != 0;
+            if (g_helpUsed)
+                LangHelp(dlg, g_self, HELP_QUIT, 0L);
             EndDialog(dlg, TRUE);
             return TRUE;
 
         case IDCANCEL:
+            if (g_helpUsed)
+                LangHelp(dlg, g_self, HELP_QUIT, 0L);
             EndDialog(dlg, FALSE);
             return TRUE;
         }
@@ -156,6 +183,8 @@ BOOL PrefsDialog(HINSTANCE hInst, HWND owner, QDSETTINGS *s)
     int ok;
 
     g_s = &work;
+    g_self = hInst;
+    g_helpUsed = FALSE;
     /* The template comes from the language DLL; the code from hInst. */
     ok = DialogBox(LangRes(), MAKEINTRESOURCE(DLG_PREFS), owner, (DLGPROC)proc);
     FreeProcInstance(proc);

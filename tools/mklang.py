@@ -23,7 +23,7 @@ T = {
   cpl_name='QuadDesk', cpl_info='Sets the shortcuts and options of QuadDesk virtual desktops.',
   dlg=dict(caption='QuadDesk Preferences', g1='Shortcuts', labels=['&Up:','&Down:','&Left:','&Right:','Sho&w/hide:'],
            g2='When minimized', icon='Show &icon', g3='Start-up', start='&Start QuadDesk with Windows',
-           ok='OK', cancel='Cancel', lw=50, modw=[28,24,30], combo=62, btn=44)),
+           ok='OK', cancel='Cancel', help='&Help', lw=50, modw=[28,24,30], combo=62, btn=44)),
  'es': dict(
   M=['&Opciones','&Preferencias...','Ay&uda','&Contenido','&Buscar ayuda sobre...','C\xf3&mo usar la Ayuda','&Acerca de QuadDesk...'],
   desktop='Escritorio %d', winlist='Ventanas del escritorio %d (%d):', minlist='Aplicaciones minimizadas (%d):',
@@ -42,7 +42,7 @@ T = {
   dlg=dict(caption='Preferencias de QuadDesk', g1='Teclas de acceso r\xe1pido',
            labels=['&Arriba:','A&bajo:','I&zquierda:','&Derecha:','&Mostrar/ocultar:'],
            g2='Al minimizar', icon='Mostrar el ic&ono', g3='Inicio', start='&Iniciar QuadDesk al arrancar Windows',
-           ok='Aceptar', cancel='Cancelar', lw=62, modw=[28,24,34], combo=76, btn=50)),
+           ok='Aceptar', cancel='Cancelar', help='Ay&uda', lw=62, modw=[28,24,34], combo=76, btn=50)),
 }
 
 def q(s):
@@ -100,6 +100,7 @@ def rc(lang):
             f'    CONTROL         {q(d["start"])}, IDC_STARTUP, "BUTTON", BS_AUTOCHECKBOX | WS_TABSTOP | WS_GROUP, 14, 156, {gw-14}, 10',
             f'    DEFPUSHBUTTON   {q(d["ok"])}, IDOK, {bx}, 8, {d["btn"]}, 14, WS_GROUP',
             f'    PUSHBUTTON      {q(d["cancel"])}, IDCANCEL, {bx}, 26, {d["btn"]}, 14',
+            f'    PUSHBUTTON      {q(d["help"])}, IDC_HELP, {bx}, 44, {d["btn"]}, 14',
             'END', '']
     path = os.path.join(SRC, f'qdesk{lang}.rc')
     with open(path, 'wb') as f:

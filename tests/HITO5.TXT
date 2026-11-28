@@ -77,6 +77,92 @@ PRUEBA 5 - REGRESIÓN
   Panel de control, y el atajo de mostrar/ocultar.
 
 
+PARTE B - AYUDA
+===============
+
+Esta entrega lleva también la parte A: si aún no la has probado, puedes
+probar las dos juntas.
+
+Sustituye QUADDESK.EXE, QDESK.CPL, QDESKEN.DLL y QDESKES.DLL. Los fuentes
+de la ayuda también van en el disquete: QUADDESK.RTF, QUADDESK.HPJ,
+QDESK_ES.RTF, QDESK_ES.HPJ y HELP.BAT.
+
+
+PRUEBA 6 - COMPILAR LA AYUDA EN EL 486
+--------------------------------------
+  1. Copia esos cinco ficheros a un directorio del disco duro (por
+     ejemplo, C:\QDHELP) y, desde DOS, en ese directorio:
+       HELP C:\BCPP31\BIN\HC31
+     (la ruta de tu HC31.EXE).
+     - Termina con "Done: QUADDESK.HLP and QDESK_ES.HLP".
+     - Si hay avisos o errores, están en QUADDESK.ERR y QDESK_ES.ERR:
+       mándame su contenido.
+  2. Copia QUADDESK.HLP y QDESK_ES.HLP al directorio de QuadDesk.
+
+
+PRUEBA 7 - EL MENÚ AYUDA
+------------------------
+  1. Help > Contents.
+     - Se abre la ayuda en "QuadDesk Help Contents", con 10 temas
+       subrayados. Cada uno abre su tema.
+  2. Help > Search for Help On...
+     - Se abre "Buscar" de WinHelp con palabras clave (pager, shortcuts,
+       Show icon...). Elegir una abre su tema.
+  3. Help > How to Use Help.
+     - Se abre la ayuda de Windows sobre cómo usar la Ayuda.
+
+
+PRUEBA 8 - F1 EN EL PAGER
+-------------------------
+  1. Con el pager activo, pulsa F1.
+     - Se abre el tema "The pager".
+  2. Haz clic en una de las listas del pager y pulsa F1.
+     - Igual.
+
+
+PRUEBA 9 - BOTÓN AYUDA EN PREFERENCIAS
+--------------------------------------
+  1. Abre Preferences: hay un botón "Help" debajo de Cancel.
+  2. Con el foco en una fila de atajos (haz clic en una casilla Ctrl),
+     pulsa Help.
+     - Tema "Preferences: Shortcuts".
+  3. Con el foco en "Show icon": tema "Preferences: When minimized".
+  4. Con el foco en "Start QuadDesk with Windows": "Preferences:
+     Start-up".
+  5. Con el foco en OK o Cancel: "Preferences".
+  6. Cierra Preferences con Cancel.
+     - La ventana de ayuda se cierra también.
+  7. Repite 2 desde el Panel de control.
+     - Igual.
+
+
+PRUEBA 10 - CONTENIDO DE LA AYUDA
+---------------------------------
+  1. Recorre todos los temas, en inglés y en español.
+     - Los enlaces funcionan; las tildes y la eñe se ven bien; las listas
+       llevan un punto delante; en "Keyboard shortcuts" las dos columnas
+       quedan alineadas.
+  2. Dime qué cambiarías: contenido, tono, temas que falten o sobren.
+
+
+PRUEBA 11 - AYUDA EN ESPAÑOL
+----------------------------
+  1. Con sLanguage=esp (como en la prueba 16 de HITO4.TXT), repite las
+     pruebas 7 a 9.
+     - Se abre QDESK_ES.HLP: "Contenido de la Ayuda de QuadDesk", "El
+       pager", "Preferencias: Teclas de acceso rápido"...
+     - El botón de Preferencias se llama "Ayuda".
+
+
+PRUEBA 12 - AL SALIR Y SI FALTA LA AYUDA
+----------------------------------------
+  1. Con la ayuda abierta desde el pager, cierra QuadDesk.
+     - La ventana de ayuda se cierra.
+  2. Renombra QUADDESK.HLP y pulsa F1 en el pager (en inglés).
+     - WinHelp avisa de que no encuentra el fichero; QuadDesk sigue
+       funcionando. Devuélvele el nombre.
+
+
 QUÉ ENVIARME
 ------------
   Para cada prueba: OK o, si falla, qué has visto exactamente. Si puedes,

@@ -103,4 +103,5 @@ BEGIN
     CONTROL         "&Iniciar QuadDesk al arrancar Windows", IDC_STARTUP, "BUTTON", BS_AUTOCHECKBOX | WS_TABSTOP | WS_GROUP, 14, 156, 232, 10
     DEFPUSHBUTTON   "Aceptar", IDOK, 260, 8, 50, 14, WS_GROUP
     PUSHBUTTON      "Cancelar", IDCANCEL, 260, 26, 50, 14
+    PUSHBUTTON      "Ay&uda", IDC_HELP, 260, 44, 50, 14
 END

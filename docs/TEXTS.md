@@ -54,6 +54,7 @@ Spanish terms follow the Spanish edition of Windows 3.1: *Aceptar*,
 | D11 | `Start-up` | `Inicio` | Group |
 | D12 | `&Start QuadDesk with Windows` | `&Iniciar QuadDesk al arrancar Windows` | |
 | D13 | `OK` · `Cancel` | `Aceptar` · `Cancelar` | |
+| D14 | `&Help` | `Ay&uda` | Button, back in v0.6 (D-142) |
 
 ### Key names in the drop-down lists
 

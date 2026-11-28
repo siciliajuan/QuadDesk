@@ -9,6 +9,9 @@
 - Opening QuadDesk while it is running shows the running one, even if it
   is minimized or hidden, instead of a message.
 - README.TXT and LEAME.TXT.
+- WinHelp help in English and Spanish (QUADDESK.HLP, QDESK_ES.HLP):
+  Help menu, F1 in the pager and a Help button in Preferences that opens
+  the topic of the group with the focus.
 
 ## v0.5 - Preferences, Control Panel and languages (2026-11-28)
 

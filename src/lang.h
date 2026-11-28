@@ -61,6 +61,9 @@ BOOL      LangSpanish(void);            /* WIN.INI asks for Spanish        */
 HINSTANCE LangLoad(HINSTANCE self);     /* DLL next to self; NULL: none    */
 HINSTANCE LangRes(void);                /* the loaded language DLL         */
 BOOL      LangIsSpanish(void);          /* the loaded one is QDESKES.DLL   */
+/* WinHelp with the help file of the language in use, next to self
+   (QUADDESK.HLP or QDESK_ES.HLP, D-142). */
+void      LangHelp(HWND owner, HINSTANCE self, UINT cmd, DWORD data);
 LPCSTR    Str(UINT id);                 /* a text (valid for a few calls)  */
 void      LangFree(void);
 #endif

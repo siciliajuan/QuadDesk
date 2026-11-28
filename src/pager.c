@@ -922,9 +922,14 @@ BOOL PagerCommand(WPARAM id, LPARAM lParam)
     case IDM_PREFS:
         OpenPreferences();
         return TRUE;
-    case IDM_CONTENTS:          /* milestone 5 */
+    case IDM_CONTENTS:
+        LangHelp(g_hwndMain, g_hInst, HELP_CONTENTS, 0L);
+        return TRUE;
     case IDM_SEARCH:
+        LangHelp(g_hwndMain, g_hInst, HELP_PARTIALKEY, (DWORD)(LPSTR)"");
+        return TRUE;
     case IDM_HOWTO:
+        LangHelp(g_hwndMain, g_hInst, HELP_HELPONHELP, 0L);
         return TRUE;
     }
     return FALSE;
@@ -940,9 +945,9 @@ static HMENU BuildMenu(void)
     HMENU help = CreatePopupMenu();
 
     AppendMenu(opts, MF_STRING, IDM_PREFS, Str(IDS_M_PREFS));
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_CONTENTS, Str(IDS_M_CONTENTS));
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_SEARCH, Str(IDS_M_SEARCH));
-    AppendMenu(help, MF_STRING | MF_GRAYED, IDM_HOWTO, Str(IDS_M_HOWTO));
+    AppendMenu(help, MF_STRING, IDM_CONTENTS, Str(IDS_M_CONTENTS));
+    AppendMenu(help, MF_STRING, IDM_SEARCH, Str(IDS_M_SEARCH));
+    AppendMenu(help, MF_STRING, IDM_HOWTO, Str(IDS_M_HOWTO));
     AppendMenu(help, MF_SEPARATOR, 0, NULL);
     AppendMenu(help, MF_STRING, IDM_ABOUT, Str(IDS_M_ABOUT));
     AppendMenu(bar, MF_POPUP, (UINT)opts, Str(IDS_M_OPTIONS));

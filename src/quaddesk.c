@@ -43,6 +43,7 @@
 #include "qdcore.h"
 #include "settings.h"
 #include "lang.h"
+#include "helpids.h"
 
 
 #define CLASS_NAME   "QuadDeskMain"
@@ -1348,6 +1349,7 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
 
     case WM_DESTROY:
         KillTimer(hwnd, SYNC_TIMER);
+        LangHelp(hwnd, g_hInst, HELP_QUIT, 0L);
         QDRemove();
         RemoveAllMoveMenus();
         UnparkAll();
@@ -1425,6 +1427,13 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
     while (GetMessage(&msg, NULL, 0, 0))
     {
+        /* F1 in the pager (or its lists): the help topic "The pager". */
+        if (msg.message == WM_KEYDOWN && msg.wParam == VK_F1 &&
+            (msg.hwnd == hwnd || IsChild(hwnd, msg.hwnd)))
+        {
+            LangHelp(hwnd, hInstance, HELP_CONTEXT, IDH_PAGER);
+            continue;
+        }
         TranslateMessage(&msg);
         DispatchMessage(&msg);
     }

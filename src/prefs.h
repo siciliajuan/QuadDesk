@@ -17,6 +17,7 @@
 
 #define IDC_SHOWICON    300
 #define IDC_STARTUP     301
+#define IDC_HELP        302
 
 /* About box (D-146) */
 #define DLG_ABOUT       110
