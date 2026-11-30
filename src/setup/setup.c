@@ -232,12 +232,12 @@ static void PmClose(void)
     g_ddeProc = NULL;
 }
 
+/* A synchronous XTYP_EXECUTE returns TRUE on success, not a data handle:
+   it must not be freed (freeing it crashed DDEML, D-149). */
 static int PmExec(const char *cmd)
 {
     HDDEDATA h = DdeClientTransaction((LPBYTE)cmd, (DWORD)strlen(cmd) + 1, g_conv, NULL, 0,
                                       XTYP_EXECUTE, 10000, NULL);
-    if (h)
-        DdeFreeDataHandle(h);
     return h != NULL;
 }
 
