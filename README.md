@@ -59,9 +59,10 @@ The output goes to `build/`: `QUADDESK.EXE`, `QDHOOK.DLL`, `QDESK.CPL`,
 `QDESKEN.DLL` and `QDESKES.DLL`, which must be kept in the same directory
 (plus the test tools `QDQA.EXE` and `QDCPLT.EXE`).
 
-Until the setup program arrives (v0.6), the Control Panel applet is
-registered by hand: in `CONTROL.INI`, section `[MMCPL]`, add
-`QuadDesk=C:\QUADDESK\QDESK.CPL` (the real path).
+The setup floppy also needs `SETUP.EXE` and `QDUNINST.EXE` (built too),
+the help files compiled on a Windows 3.1 machine with HC31
+(`src/help/HELP.BAT`; the compiled ones are kept in `src/help`), and
+`docs/readme/README.TXT` and `LEAME.TXT` in Windows ANSI.
 
 ## Project layout
 

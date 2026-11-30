@@ -2,7 +2,9 @@ QUADDESK - PRUEBA DEL HITO 5 (AYUDA, README E INSTALACIÓN, v0.6)
 ================================================================
 
 El hito se prueba en tres partes: A (Acerca de, abrir QuadDesk ya abierto,
-README y LEAME), B (ayuda) y C (instalación y desinstalación).
+README y LEAME), B (ayuda) y C (instalación y desinstalación). Las partes
+A y B ya pasaron en el 486 el 30/11/2026; la parte C empieza en la
+prueba 13.
 
 PARTE A
 -------
@@ -83,9 +85,9 @@ PARTE B - AYUDA
 Esta entrega lleva también la parte A: si aún no la has probado, puedes
 probar las dos juntas.
 
-Sustituye QUADDESK.EXE, QDESK.CPL, QDESKEN.DLL y QDESKES.DLL. Los fuentes
-de la ayuda también van en el disquete: QUADDESK.RTF, QUADDESK.HPJ,
-QDESK_ES.RTF, QDESK_ES.HPJ y HELP.BAT.
+Sustituye QUADDESK.EXE, QDESK.CPL, QDESKEN.DLL y QDESKES.DLL, y copia
+QUADDESK.HLP y QDESK_ES.HLP (las ayudas que compilaste) en el mismo
+directorio. La prueba 6 ya está hecha (29/11/2026).
 
 
 PRUEBA 6 - COMPILAR LA AYUDA EN EL 486
@@ -161,6 +163,126 @@ PRUEBA 12 - AL SALIR Y SI FALTA LA AYUDA
   2. Renombra QUADDESK.HLP y pulsa F1 en el pager (en inglés).
      - WinHelp avisa de que no encuentra el fichero; QuadDesk sigue
        funcionando. Devuélvele el nombre.
+
+
+PARTE C - INSTALACIÓN Y DESINSTALACIÓN
+======================================
+
+Este disquete es ya el de instalación: SETUP.EXE, QDUNINST.EXE y todos
+los archivos de QuadDesk (más PRUEBA.TXT, que no se instala).
+
+Antes de empezar, deja el 486 como si QuadDesk no estuviera:
+  - cierra QuadDesk y el Panel de control;
+  - borra los archivos de QuadDesk de las pruebas anteriores (también
+    QDESK.CPL de C:\WINDOWS si lo pusiste ahí) y QUADDESK.INI de
+    C:\WINDOWS;
+  - en CONTROL.INI, borra la línea QuadDesk= de [MMCPL];
+  - reinicia Windows.
+
+
+PRUEBA 13 - INSTALAR
+--------------------
+  1. Administrador de programas > Archivo > Ejecutar: A:\SETUP.
+     - Diálogo "QuadDesk Setup": "Setup will install QuadDesk 0.6 in
+       this directory:" con C:\QUADDESK, y botones Continue y Cancel.
+  2. Continue.
+     - Mensaje: "QuadDesk has been installed in C:\QUADDESK. ..."
+     - Aparece el grupo QuadDesk con cuatro elementos: QuadDesk (con su
+       icono), QuadDesk Help, Read Me y Uninstall QuadDesk.
+  3. Comprueba:
+     - C:\QUADDESK tiene QUADDESK.EXE, QDHOOK.DLL, QDESK.CPL,
+       QDESKEN.DLL, QDESKES.DLL, QUADDESK.HLP, QDESK_ES.HLP, README.TXT,
+       LEAME.TXT, LICENSE.TXT y QDUNINST.EXE.
+     - CONTROL.INI, [MMCPL]: QuadDesk=C:\QUADDESK\QDESK.CPL.
+     - QUADDESK.INI, [Setup]: Dir=C:\QUADDESK y Version=0.6.
+     - El Panel de control muestra QuadDesk.
+  4. Abre los elementos del grupo (menos Uninstall).
+     - QuadDesk arranca; QuadDesk Help abre la ayuda en inglés; Read Me
+       abre README.TXT en el Bloc de notas.
+
+
+PRUEBA 14 - CANCELAR Y RUTAS
+----------------------------
+  (Con QuadDesk desinstalado a mano o antes de la prueba 13.)
+  1. En el diálogo del directorio, Cancel.
+     - No se instala nada.
+  2. Escribe QUADDESK (sin unidad) y Continue.
+     - "Type a full path, for example C:\QUADDESK."; el diálogo sigue.
+  3. Escribe un directorio de dos niveles que no exista
+     (C:\APPS\QDESK).
+     - Se crean los dos y se instala ahí. (Desinstala después con la
+       prueba 18 para volver a C:\QUADDESK.)
+
+
+PRUEBA 15 - ACTUALIZAR (VOLVER A INSTALAR)
+------------------------------------------
+  1. Con QuadDesk instalado, cambia un atajo en Preferencias y cierra
+     QuadDesk.
+  2. Ejecuta A:\SETUP otra vez.
+     - "QuadDesk is already installed in C:\QUADDESK. Do you want to
+       update it to version 0.6? Your settings are kept." Sin diálogo
+       de directorio.
+  3. Yes.
+     - "QuadDesk has been updated to version 0.6."
+     - El atajo que cambiaste sigue igual.
+     - El grupo QuadDesk sigue con sus cuatro elementos (se vuelve a
+       crear).
+
+
+PRUEBA 16 - CON QUADDESK O EL PANEL DE CONTROL ABIERTOS
+-------------------------------------------------------
+  1. Abre QuadDesk, deja ventanas en otros escritorios y ejecuta
+     A:\SETUP (Yes a actualizar).
+     - "QuadDesk is open and must be closed to continue. ... Do you want
+       to close it now?" con OK y Cancel.
+  2. Cancel.
+     - No se cambia nada; QuadDesk sigue abierto.
+  3. Repite y pulsa OK.
+     - QuadDesk se cierra, todas sus ventanas vuelven a la pantalla y la
+       instalación sigue hasta el final.
+  4. Abre el Panel de control y ejecuta A:\SETUP.
+     - "Please close the Control Panel before continuing." con Retry y
+       Cancel. Cierra el Panel de control y pulsa Retry: sigue.
+
+
+PRUEBA 17 - EN ESPAÑOL
+----------------------
+  1. Con sLanguage=esp, ejecuta A:\SETUP (actualizar).
+     - Todos los mensajes en español ("Instalación de QuadDesk").
+     - Los elementos del grupo se llaman QuadDesk, Ayuda de QuadDesk,
+       Léame y Desinstalar QuadDesk; la ayuda abre QDESK_ES.HLP y Léame
+       abre LEAME.TXT.
+  2. Vuelve a ejecutarlo con sLanguage en inglés.
+     - Los elementos vuelven a estar en inglés.
+
+
+PRUEBA 18 - DESINSTALAR
+-----------------------
+  1. Con QuadDesk abierto y "Start QuadDesk with Windows" marcado, abre
+     Uninstall QuadDesk en el grupo.
+     - "This will remove QuadDesk from C:\QUADDESK, ... Do you want to
+       continue?"
+  2. Yes, y OK cuando pida cerrar QuadDesk.
+     - Las ventanas vuelven a la pantalla.
+     - "QuadDesk has been removed."
+  3. Comprueba que ya no están:
+     - el directorio C:\QUADDESK;
+     - el grupo QuadDesk;
+     - QuadDesk en el Panel de control (y la línea en CONTROL.INI);
+     - QuadDesk en la línea load= de WIN.INI (lo demás de esa línea
+       sigue);
+     - QUADDESK.INI en C:\WINDOWS.
+     - Solo queda QDUNTMP.EXE en el directorio TEMP (o en C:\WINDOWS si
+       no tienes TEMP).
+  4. Instala otra vez con A:\SETUP.
+     - Funciona como en la prueba 13.
+
+
+PRUEBA 19 - DESINSTALAR CON UN ARCHIVO AJENO
+--------------------------------------------
+  1. Copia cualquier archivo tuyo en C:\QUADDESK y desinstala.
+     - Se borran los de QuadDesk, pero el directorio se queda, con tu
+       archivo dentro.
 
 
 QUÉ ENVIARME

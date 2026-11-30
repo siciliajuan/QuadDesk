@@ -67,6 +67,18 @@ if errorlevel 1 goto error
 wlink op q system windows_dll file langdll.obj name qdeskes.dll option resource=qdeskes.res option modname=QDESKES
 if errorlevel 1 goto error
 
+echo Building SETUP.EXE and QDUNINST.EXE
+wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -i=..\SRC\SETUP -fo=setup.obj ..\SRC\SETUP\SETUP.C
+if errorlevel 1 goto error
+wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -i=..\SRC\SETUP -DUNINSTALL -fo=uninst.obj ..\SRC\SETUP\SETUP.C
+if errorlevel 1 goto error
+wrc -q -r -bt=windows -i=..\SRC\SETUP -i=..\SRC -fo=setup.res ..\SRC\SETUP\SETUP.RC
+if errorlevel 1 goto error
+wlink op q system windows name setup.exe option modname=QDSETUP option stack=8k option heapsize=4k file setup.obj library ddeml option resource=setup.res
+if errorlevel 1 goto error
+wlink op q system windows name qduninst.exe option modname=QDUNINST option stack=8k option heapsize=4k file uninst.obj library ddeml option resource=setup.res
+if errorlevel 1 goto error
+
 echo Building QDCPLT.EXE (CPL test tool, not part of QuadDesk)
 wcc -q -bt=windows -ml -zw -ox -w4 -fo=cpltest.obj ..\TESTS\CPLTEST\CPLTEST.C
 if errorlevel 1 goto error
@@ -74,7 +86,7 @@ wlink op q system windows file cpltest.obj name qdcplt.exe option stack=8k optio
 if errorlevel 1 goto error
 
 cd ..
-echo Done: QUADDESK.EXE, QDHOOK.DLL, QDESK.CPL, QDESKEN.DLL, QDESKES.DLL, QDQA.EXE and QDCPLT.EXE in BUILD
+echo Done: QUADDESK.EXE, QDHOOK.DLL, QDESK.CPL, QDESKEN.DLL, QDESKES.DLL, SETUP.EXE, QDUNINST.EXE, QDQA.EXE and QDCPLT.EXE in BUILD
 goto end
 
 :nowatcom

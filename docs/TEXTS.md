@@ -109,3 +109,11 @@ Spanish messages use *usted* (*Elija*), as Windows 3.1 does.
 
 Removed (D-138): the pager has no status bar; its space went to bigger
 cells (96×72).
+
+## 8. Setup and uninstaller
+
+The texts of SETUP.EXE and QDUNINST.EXE, in English and Spanish, are in
+`tools/mksetup.py` (D-148): titles, messages, the directory dialog and the
+names of the four items of the QuadDesk group (QuadDesk, QuadDesk Help /
+Ayuda de QuadDesk, Read Me / Léame, Uninstall QuadDesk / Desinstalar
+QuadDesk).

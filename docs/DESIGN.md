@@ -404,6 +404,12 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   (nothing is copied to the SYSTEM directory). [decided]
 - Program Manager group **QuadDesk** with the program, help, readme and
   uninstaller. No icon in the StartUp group. [decided]
+- **Setup implementation** (D-143, D-148): `src/setup/setup.c`, built twice
+  (SETUP.EXE, module QDSETUP; QDUNINST.EXE, module QDUNINST), texts from
+  `tools/mksetup.py`. Installation record in QUADDESK.INI `[Setup]`
+  (`Dir`, `Version`). The QuadDesk group is deleted and created again on
+  every installation. The uninstaller's copy in TEMP is QDUNTMP.EXE with
+  the module name QDUNTEMP. [decided]
 - **Uninstaller:** closes QuadDesk (windows come back), deletes the files,
   removes the CONTROL.INI and `load=` entries, deletes the group (DDE) and
   QUADDESK.INI. [decided]
@@ -580,4 +586,4 @@ issues to revisit").
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
-| 5 — Help, readme, setup (v0.6) | In progress (parts A and B in test) |
+| 5 — Help, readme, setup (v0.6) | In progress: parts A and B passed on the real 486 on 2026-11-30; part C (setup) in test |

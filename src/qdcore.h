@@ -9,8 +9,7 @@
 #ifndef QDCORE_H
 #define QDCORE_H
 
-#define APP_NAME     "QuadDesk"
-#define APP_VERSION  "0.6"
+#include "version.h"
 
 #define NUM_DESKS    4
 #define GRID_COLS    2

@@ -12,6 +12,12 @@
 - WinHelp help in English and Spanish (QUADDESK.HLP, QDESK_ES.HLP):
   Help menu, F1 in the pager and a Help button in Preferences that opens
   the topic of the group with the focus.
+- SETUP.EXE on the floppy: installs to C:\QUADDESK or another directory,
+  upgrades an existing installation keeping its settings, closes QuadDesk
+  if it is open, registers the Control Panel applet and creates the
+  QuadDesk group (QuadDesk, Help, Read Me, Uninstall).
+- QDUNINST.EXE removes everything: files, directory, group, Control Panel
+  entry, start-up line and settings.
 
 ## v0.5 - Preferences, Control Panel and languages (2026-11-28)
 
