@@ -1,10 +1,11 @@
 QUADDESK - PRUEBA DEL HITO 5 (AYUDA, README E INSTALACIÓN, v0.6)
 ================================================================
 
-El hito se prueba en tres partes: A (Acerca de, abrir QuadDesk ya abierto,
-README y LEAME), B (ayuda) y C (instalación y desinstalación). Las partes
-A y B ya pasaron en el 486 el 30/11/2026; la parte C empieza en la
-prueba 13.
+El hito se prueba en cuatro partes: A (Acerca de, abrir QuadDesk ya
+abierto, README y LEAME), B (ayuda), C (instalación y desinstalación) y
+D (aspecto nativo del pager, D-151/D-152). Las partes A y B pasaron en el
+486 el 30/11/2026 y la C el 01/12/2026; la parte D empieza en la
+prueba 20. Después, la regresión del pager con QA.TXT.
 
 PARTE A
 -------
@@ -283,6 +284,88 @@ PRUEBA 19 - DESINSTALAR CON UN ARCHIVO AJENO
   1. Copia cualquier archivo tuyo en C:\QUADDESK y desinstala.
      - Se borran los de QuadDesk, pero el directorio se queda, con tu
        archivo dentro.
+
+
+PARTE D - ASPECTO NATIVO DEL PAGER
+==================================
+
+Instala desde este disquete con A:\SETUP encima de la instalación que
+tengas (se actualiza conservando tu configuración). Es el aspecto que ya
+probaste con QDLOOK.IMG, ahora como el único de QuadDesk. Si aún tienes
+el experimental puesto, no importa: SETUP lo sustituye (puedes borrar
+C:\QUADDESK\QUADDESK.V06 si existe).
+
+
+PRUEBA 20 - CON CTL3D
+---------------------
+  1. Arranca Windows con CTL3D.DLL en C:\WINDOWS\SYSTEM y abre el pager.
+     - El fondo del pager es gris, como Preferencias y Acerca de.
+     - Las cuatro celdas, también la activa, se ven hundidas a los lados
+       y abajo (borde de 2 px).
+     - Las dos listas se ven hundidas como las de los diálogos con CTL3D.
+     - La franja de cada celda ocupa todo el ancho, tapa el borde hundido
+       de arriba y tiene un marco negro de 1 px; el nombre, centrado.
+  2. Con el foco en el pager:
+     - la franja del escritorio activo, en el color de título activo y en
+       negrita; las otras tres, en el de título inactivo y texto normal.
+  3. Haz clic en otra ventana:
+     - la franja activa pasa al color inactivo y se distingue por la
+       negrita.
+  4. En las miniaturas, la ventana de arriba de cada escritorio tiene la
+     barra de título gris oscuro y las demás, blanca. Las maximizadas, sin
+     barra.
+
+
+PRUEBA 21 - SIN CTL3D
+---------------------
+  1. Sal de Windows y, desde DOS:
+         REN C:\WINDOWS\SYSTEM\CTL3D.DLL CTL3D.NO
+     Arranca Windows.
+     - El fondo del pager es blanco, como los diálogos sin CTL3D.
+     - Celdas y listas con marco plano negro, sin relieve.
+     - La celda activa tiene el marco doble negro (con y sin foco) y una
+       línea de 2 px bajo la franja; el nombre, centrado.
+     - Franjas, negrita y miniventanas como en la prueba 20.
+  2. Al acabar, desde DOS:
+         REN C:\WINDOWS\SYSTEM\CTL3D.NO CTL3D.DLL
+
+
+PRUEBA 22 - ESQUEMAS DE COLOR
+-----------------------------
+  1. En Panel de control > Colores prueba al menos «Predeterminado de
+     Windows», uno oscuro y «Hot Dog Stand», con y sin el foco en el pager.
+     - Franjas, miniventanas y textos siguen al esquema.
+     - Todo se lee: en las listas, las filas tienen el fondo de la lista y
+       los nombres de las ventanas se ven.
+
+
+PRUEBA 23 - LISTAS Y ESPACIADO
+------------------------------
+  1. Mira el pager.
+     - La misma separación entre las celdas y «Ventanas del escritorio…»
+       que entre la primera lista y «Aplicaciones minimizadas».
+     - Los paréntesis de los títulos no rozan el borde de su lista.
+     - Un pequeño margen blanco arriba dentro de cada lista.
+     - El pager entero cabe en la pantalla a 640x480.
+  2. Abre 6 o más ventanas en un escritorio.
+     - La lista se desplaza bien y las filas no se descolocan.
+
+
+PRUEBA 24 - PREFERENCIAS DESDE EL PANEL DE CONTROL
+-------------------------------------------------
+  QDESK.CPL se ha recompilado (lleva el mismo código de CTL3D que
+  QUADDESK.EXE).
+  1. Panel de control > QuadDesk.
+     - Se abre Preferencias, con su icono y el aspecto de siempre.
+     - Cambiar un atajo y Aceptar se aplica a QuadDesk.
+
+
+DESPUÉS: REGRESIÓN DEL PAGER
+----------------------------
+  Repite de tests/QA.TXT las pruebas del pager: cambiar de escritorio
+  (clic y atajos), arrastrar ventanas entre celdas, las dos listas, el
+  icono vivo y el menú del sistema. No debe haber parpadeos ni restos de
+  dibujo.
 
 
 QUÉ ENVIARME

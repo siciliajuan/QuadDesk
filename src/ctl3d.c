@@ -36,6 +36,22 @@ void Ctl3dStart(HINSTANCE hInst)
     Call("Ctl3dAutoSubclass");
 }
 
+BOOL Ctl3dActive(void)
+{
+    return g_ctl3d != NULL;
+}
+
+/* 3D look for a control outside a dialog (CTL3D only does dialogs on its
+   own): TRUE if CTL3D took it. */
+BOOL Ctl3dControl(HWND hwnd)
+{
+    typedef BOOL (FAR PASCAL *SUBPROC)(HWND);
+    SUBPROC p;
+    if (g_ctl3d && (p = (SUBPROC)GetProcAddress(g_ctl3d, "Ctl3dSubclassCtl")) != NULL)
+        return p(hwnd);
+    return FALSE;
+}
+
 void Ctl3dStop(void)
 {
     if (g_ctl3d)

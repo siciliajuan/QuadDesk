@@ -18,6 +18,13 @@
   QuadDesk group (QuadDesk, Help, Read Me, Uninstall).
 - QDUNINST.EXE removes everything: files, directory, group, Control Panel
   entry, start-up line and settings.
+- SETUP.EXE has a floppy-to-hard-disk icon and the uninstaller the QuadDesk
+  grid with a red X.
+- Native look for the pager, like the dialogs and following the colour
+  scheme: white and flat without CTL3D, grey and sunken with CTL3D (lists
+  drawn in 3D by CTL3D itself). Desktop labels like title bars, the active
+  one in bold; mini-windows with a dark grey title bar for the topmost
+  window and white for the others; more space around the lists.
 
 ## v0.5 - Preferences, Control Panel and languages (2026-11-28)
 

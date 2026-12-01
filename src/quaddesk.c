@@ -1414,6 +1414,9 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
                         NULL, NULL, hInstance, NULL);
     if (!hwnd)
         return 0;
+    /* White background without CTL3D, like the dialogs (D-151). */
+    SetClassWord(hwnd, GCW_HBRBACKGROUND,
+                 (WORD)((Ctl3dActive() ? COLOR_BTNFACE : COLOR_WINDOW) + 1));
 
     /* Started minimized (load= line) with "Show icon" off: stay hidden. */
     if (!g_set.showIcon && (nCmdShow == SW_SHOWMINNOACTIVE ||

@@ -117,15 +117,25 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   `About QuadDesk...`. F1 opens the help. [decided]
 - **System menu** of the pager (and of its icon) adds, after a separator,
   `Preferences...` and `About QuadDesk...`. [decided]
-- **Cells:** label `Desktop N` plus the scaled thumbnail. The active desktop
-  is highlighted with a label in the colours of the active title bar of
-  the user's colour scheme (text in the title bar text colour), so it
-  matches the other windows at any colour depth (D-078) — active colours
-  while the pager is active, inactive ones otherwise, like its own title
-  bar (D-100) — and a black 2 px
-  border, so it stands out with any scheme, also light ones (D-080).
-  Inactive cells have a grey label and a black 1 px border. Clicking a cell switches to it.
-  [decided]
+- **Look (D-151):** the pager looks like the dialogs and follows the colour
+  scheme everywhere, chosen only by whether CTL3D.DLL is loaded. Without
+  CTL3D: window-colour background (white) and flat black frames. With
+  CTL3D: button-face background (grey), cells and lists sunken with
+  CTL3D's 2 px pattern (the lists are made 3D by CTL3D itself). Texts in
+  the system colours; list rows in the window colour. [decided]
+- **Cells:** label `Desktop N` plus the scaled thumbnail. Labels are like
+  title bars: the active desktop's label in the active title bar colours
+  while the pager is active and in the inactive ones otherwise (D-100),
+  always with its name in **bold**; the other labels in the inactive title
+  bar colours with the name in normal weight. Without CTL3D the active cell
+  has a double black frame and a 2 px line under its label; with CTL3D
+  every label covers the top of the sunken border, the whole width of the
+  cell, with a 1 px black frame, and the cells are otherwise alike, so the
+  label tells the active one apart. Clicking a cell switches to it.
+  [decided — D-151]
+- **Lists:** the same 7 px before each list header (from the cells and
+  from the first list), 7 px from a header to its list and 2 px of white
+  at the top inside each list. [decided — D-151]
 - **Window thumbnails** inside each cell: the application icon at 32×32 if it
   fits, otherwise an empty rectangle. 16×16 icons are not drawn in the
   thumbnails: tested on the 486, they are not legible. Thumbnails cannot be
@@ -134,8 +144,9 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   keeping, for each 2×2 block, the colour that appears most (the darkest on
   a tie), so outlines survive. If they are still not legible on the 486,
   the list becomes text only. [decided — D-072]
-- Each thumbnail is a white rectangle with a black border and a grey strip
-  that imitates the title bar; **maximized** windows are drawn without that
+- Each thumbnail is a rectangle in the window colour with a frame and a
+  strip that imitates the title bar: dark grey for the topmost window of
+  the desktop, window colour (white) for the others (D-151); **maximized** windows are drawn without that
   strip, because under the cell label it looked like a shadow. [decided —
   D-081]
 - Minimized windows are **not drawn** as thumbnails (they are icons, not
@@ -571,6 +582,8 @@ here first. [decided — D-063 to D-067]
 - WinHelp help in both languages, enabling the greyed help entries and F1.
 - `README.TXT` and `LEAME.TXT`.
 - Setup and uninstaller (section 12).
+- Native look of the pager, following the dialogs and the colour scheme,
+  with or without CTL3D (D-151, adopted in D-152).
 
 **v1.0** — everything above, tested together on the 486.
 
@@ -586,4 +599,4 @@ issues to revisit").
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
-| 5 — Help, readme, setup (v0.6) | In progress: parts A and B passed on the real 486 on 2026-11-30; part C (setup) in test |
+| 5 — Help, readme, setup (v0.6) | In progress: parts A and B passed on the real 486 on 2026-11-30 and part C (setup) on 2026-12-01; part D (native look of the pager, D-152) and the pager regression in test. |

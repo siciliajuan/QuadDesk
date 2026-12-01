@@ -64,10 +64,11 @@ echo "Building SETUP.EXE and QDUNINST.EXE"
 wcc $CFLAGS -i=../src/setup -fo=setup.obj ../src/setup/setup.c
 wcc $CFLAGS -i=../src/setup -DUNINSTALL -fo=uninst.obj ../src/setup/setup.c
 wrc -q -r -bt=windows -i=../src/setup -i=../src -fo=setup.res ../src/setup/setup.rc
+wrc -q -r -bt=windows -i=../src/setup -i=../src -dUNINSTALL -fo=uninst.res ../src/setup/setup.rc
 wlink op q system windows name setup.exe option modname=QDSETUP \
       option stack=8k option heapsize=4k file setup.obj library ddeml option resource=setup.res
 wlink op q system windows name qduninst.exe option modname=QDUNINST \
-      option stack=8k option heapsize=4k file uninst.obj library ddeml option resource=setup.res
+      option stack=8k option heapsize=4k file uninst.obj library ddeml option resource=uninst.res
 
 echo "Building QDCPLT.EXE (CPL test tool, not part of QuadDesk)"
 wcc $CFLAGS -fo=cpltest.obj ../tests/cpltest/cpltest.c

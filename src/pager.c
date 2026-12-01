@@ -46,18 +46,27 @@ extern QDSETTINGS g_set;
 #define CELL_OH     (LABEL_H + CELL_H + 4)
 #define CLIENT_W    (MARGIN + CELL_OW + GAP + CELL_OW + MARGIN)
 #define GRID_BOTTOM (MARGIN + CELL_OH + GAP + CELL_OH)
-#define HEADER_Y    (GRID_BOTTOM + 2)
 #define HEADER_H    14
 #define ITEM_H      18
 #define LIST_ROWS   5
-#define LIST_Y      (HEADER_Y + HEADER_H + 3)
-#define LIST_H      (LIST_ROWS * ITEM_H + 2)
 #define MIN_ROWS    3
-#define MINHDR_Y    (LIST_Y + LIST_H + 6)
-#define MINLIST_Y   (MINHDR_Y + HEADER_H + 3)
-#define MINLIST_H   (MIN_ROWS * ITEM_H + 2)
+/* A little air (D-151): 7 px before each list header (from the cells and
+   from the first list alike), 7 px from a header to its list (with 5 the
+   brackets of MS Sans Serif nearly touched the list, seen on the 486) and
+   2 px of white at the top inside each list (the first row is 2 px
+   taller). */
+#define BLOCK_GAP   7
+#define LIST_GAP    7
+#define LIST_PAD    2
+#define HEADER_Y    (GRID_BOTTOM + BLOCK_GAP)
+#define LIST_Y      (HEADER_Y + HEADER_H + LIST_GAP)
+#define LIST_H      (LIST_ROWS * ITEM_H + 2 + LIST_PAD)
+#define MINHDR_Y    (LIST_Y + LIST_H + BLOCK_GAP)
+#define MINLIST_Y   (MINHDR_Y + HEADER_H + LIST_GAP)
+#define MINLIST_H   (MIN_ROWS * ITEM_H + 2 + LIST_PAD)
 #define CLIENT_H    (MINLIST_Y + MINLIST_H + 8)   /* no status bar (D-138) */
 
+#define LIST_OWNERDRAW  LBS_OWNERDRAWVARIABLE   /* taller first row (D-151) */
 #define ID_LIST     200
 #define ID_MINLIST  201
 
@@ -90,10 +99,18 @@ void PagerSetActive(BOOL active)
     PagerRefresh();
 }
 #define CYAN        RGB(0, 255, 255)
+
+/* Native look (D-151): the pager follows the colour scheme everywhere and
+   looks like the dialogs: white and flat without CTL3D, grey with sunken
+   frames with CTL3D. */
+#define BgColour()     GetSysColor(Ctl3dActive() ? COLOR_BTNFACE : COLOR_WINDOW)
+#define TextColour()   GetSysColor(Ctl3dActive() ? COLOR_BTNTEXT : COLOR_WINDOWTEXT)
+#define FrameColour()  GetSysColor(COLOR_WINDOWFRAME)
 #define GREY        RGB(192, 192, 192)
 #define DARKGREY    RGB(128, 128, 128)
 
 static HWND    g_hwndList, g_hwndMinList;
+static BOOL    g_lists3d;               /* CTL3D draws the lists itself */
 static HFONT   g_fontBold, g_fontNormal;
 static HDC     g_memDC;                 /* for drawing 16x16 icons */
 static HBITMAP g_memBmp, g_memOld;
@@ -370,7 +387,8 @@ static void UpdateMinList(void)
 
 void PagerMeasureItem(MEASUREITEMSTRUCT FAR *mis)
 {
-    mis->itemHeight = ITEM_H;
+    /* the first row carries the white margin at the top of the list */
+    mis->itemHeight = mis->itemID == 0 ? ITEM_H + LIST_PAD : ITEM_H;
 }
 
 void PagerDrawItem(DRAWITEMSTRUCT FAR *dis)
@@ -384,7 +402,11 @@ void PagerDrawItem(DRAWITEMSTRUCT FAR *dis)
         dis->itemID == (UINT)-1)
         return;
     rc = dis->rcItem;
-    FillRect(dis->hDC, &rc, (HBRUSH)GetStockObject(WHITE_BRUSH));
+    /* the window colour of the scheme, like the rest of the list: with a
+       fixed white, schemes with white window text hid the titles (D-151) */
+    FillSolid(dis->hDC, rc.left, rc.top, rc.right, rc.bottom, GetSysColor(COLOR_WINDOW));
+    if (dis->itemID == 0)
+        rc.top += LIST_PAD;             /* the margin above the first row */
 
     h = (HWND)LOWORD(dis->itemData);
     if (!IsWindow(h))
@@ -395,7 +417,7 @@ void PagerDrawItem(DRAWITEMSTRUCT FAR *dis)
     GetWindowText(h, title, sizeof(title));
     old = SelectObject(dis->hDC, g_fontNormal);
     SetBkMode(dis->hDC, TRANSPARENT);
-    SetTextColor(dis->hDC, RGB(0, 0, 0));
+    SetTextColor(dis->hDC, GetSysColor(COLOR_WINDOWTEXT));
     rc.left += 26;
     DrawText(dis->hDC, title, -1, &rc, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
     SelectObject(dis->hDC, old);
@@ -632,12 +654,17 @@ static void PaintThumbnails(HDC hdc, int desk, const RECT *tr)
         if (w < 3) w = 3;
         if (h < 3) h = 3;
 
-        FillSolid(hdc, l, t, l + w, t + h, RGB(255, 255, 255));
-        Frame(hdc, l, t, l + w, t + h, RGB(0, 0, 0));
-        /* Title bar, except for maximized windows: under the cell label
-           it would look like a shadow (D-081). */
+        /* The topmost window of the desktop with the grey title bar of
+           v0.6, the others white; the line under the title bar separates
+           it from the window (D-151). */
+        FillSolid(hdc, l, t, l + w, t + h, GetSysColor(COLOR_WINDOW));
+        Frame(hdc, l, t, l + w, t + h, FrameColour());
         if (!CoreIsMaximized(wins[i]))
-            FillSolid(hdc, l + 1, t + 1, l + w - 1, t + 4, DARKGREY);
+        {
+            FillSolid(hdc, l + 1, t + 1, l + w - 1, t + 3,
+                      i == 0 ? DARKGREY : GetSysColor(COLOR_WINDOW));
+            FillSolid(hdc, l + 1, t + 3, l + w - 1, t + 4, FrameColour());
+        }
 
         /* The icon at 32x32 if it fits; otherwise the empty rectangle.
            16x16 icons are not legible on real hardware (D-072). */
@@ -655,30 +682,71 @@ static void PaintCell(HDC hdc, int desk)
     char text[24];
     BOOL active = (desk == g_current);
     HFONT old;
+    int line;
 
     CellRect(desk, &rc);
-    FillSolid(hdc, rc.left, rc.top, rc.right, rc.bottom, GREY);
-
-    if (active)
-        Frame(hdc, rc.left, rc.top, rc.right, rc.bottom, RGB(0, 0, 0)),
-        Frame(hdc, rc.left + 1, rc.top + 1, rc.right - 1, rc.bottom - 1, RGB(0, 0, 0));
-    else
+    FillSolid(hdc, rc.left, rc.top, rc.right, rc.bottom, BgColour());
+    /* Without CTL3D the active cell has a double black frame; with CTL3D
+       every cell, the active one too, is sunken and only the label tells
+       it apart (D-151). */
+    if (active && !Ctl3dActive())
     {
-        FillSolid(hdc, rc.left + 2, rc.bottom - 1, rc.right, rc.bottom, DARKGREY);
-        FillSolid(hdc, rc.right - 1, rc.top + 2, rc.right, rc.bottom, DARKGREY);
-        Frame(hdc, rc.left + 1, rc.top + 1, rc.right - 1, rc.bottom - 1, RGB(0, 0, 0));
+        Frame(hdc, rc.left, rc.top, rc.right, rc.bottom, FrameColour());
+        Frame(hdc, rc.left + 1, rc.top + 1, rc.right - 1, rc.bottom - 1, FrameColour());
     }
+    else if (Ctl3dActive())
+    {
+        /* sunken exactly as CTL3D draws its lists (2 px): outside shadow
+           top/left and highlight bottom/right; inside frame colour
+           top/left and button face bottom/right; the label covers the
+           top of it (D-151) */
+        int t = rc.top;
+        FillSolid(hdc, rc.left, t, rc.right, t + 1, GetSysColor(COLOR_BTNSHADOW));
+        FillSolid(hdc, rc.left, t, rc.left + 1, rc.bottom, GetSysColor(COLOR_BTNSHADOW));
+        FillSolid(hdc, rc.left, rc.bottom - 1, rc.right, rc.bottom, GetSysColor(COLOR_BTNHIGHLIGHT));
+        FillSolid(hdc, rc.right - 1, t, rc.right, rc.bottom, GetSysColor(COLOR_BTNHIGHLIGHT));
+        FillSolid(hdc, rc.left + 1, t + 1, rc.right - 1, t + 2, FrameColour());
+        FillSolid(hdc, rc.left + 1, t + 1, rc.left + 2, rc.bottom - 1, FrameColour());
+        FillSolid(hdc, rc.left + 1, rc.bottom - 2, rc.right - 1, rc.bottom - 1, GetSysColor(COLOR_BTNFACE));
+        FillSolid(hdc, rc.right - 2, t + 1, rc.right - 1, rc.bottom - 1, GetSysColor(COLOR_BTNFACE));
+    }
+    else
+        Frame(hdc, rc.left + 1, rc.top + 1, rc.right - 1, rc.bottom - 1, FrameColour());
 
     /* Label strip */
     SetRect(&lr, rc.left + 2, rc.top + 2, rc.left + 2 + CELL_W, rc.top + 2 + LABEL_H);
-    FillSolid(hdc, lr.left, lr.top, lr.right, lr.bottom - 1, active ? ActiveColour() : GREY);
-    FillSolid(hdc, lr.left, lr.bottom - 1, lr.right, lr.bottom, RGB(0, 0, 0));
+    /* Like title bars: the active desktop in the active colours while the
+       pager has the focus, otherwise in the inactive ones like the others;
+       its name in bold tells it apart (D-151). */
+    /* without CTL3D, the active cell's line under the label is 2 px
+       instead of 1, taken from the label so the thumbnail keeps its
+       scale (D-151) */
+    line = (active && !Ctl3dActive()) ? 2 : 1;
+    if (Ctl3dActive())
+    {
+        /* With CTL3D the label covers the top of the sunken border, the
+           whole width of the cell, with a 1 px frame all round; the
+           thumbnail stays where it was (D-151). */
+        SetRect(&lr, rc.left, rc.top, rc.right, rc.top + 2 + LABEL_H);
+        FillSolid(hdc, lr.left, lr.top, lr.right, lr.bottom,
+                  GetSysColor(active && g_pagerActive ? COLOR_ACTIVECAPTION : COLOR_INACTIVECAPTION));
+        Frame(hdc, lr.left, lr.top, lr.right, lr.bottom, FrameColour());
+        InflateRect(&lr, -1, -1);       /* text inside the frame */
+        lr.bottom += 1;                 /* (the "- line" below takes it) */
+    }
+    else
+    {
+        FillSolid(hdc, lr.left, lr.top, lr.right, lr.bottom - line,
+                  GetSysColor(active && g_pagerActive ? COLOR_ACTIVECAPTION : COLOR_INACTIVECAPTION));
+        FillSolid(hdc, lr.left, lr.bottom - line, lr.right, lr.bottom, FrameColour());
+    }
     wsprintf(text, Str(IDS_DESKTOP), desk + 1);
-    old = SelectObject(hdc, g_fontBold);
+    old = SelectObject(hdc, active ? g_fontBold : g_fontNormal);
     SetBkMode(hdc, TRANSPARENT);
-    SetTextColor(hdc, active ? ActiveText() : RGB(0, 0, 0));
+    SetTextColor(hdc, GetSysColor(active && g_pagerActive ? COLOR_CAPTIONTEXT
+                                                          : COLOR_INACTIVECAPTIONTEXT));
     lr.left += 4;
-    lr.bottom -= 1;
+    lr.bottom -= line;                  /* centred above the line */
     DrawText(hdc, text, -1, &lr, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
     SelectObject(hdc, old);
 
@@ -745,7 +813,7 @@ void PagerPaint(HWND hwnd)
             CellRect(i, &rc);
             ExcludeClipRect(hdc, rc.left, rc.top, rc.right, rc.bottom);
         }
-        FillSolid(hdc, 0, 0, CLIENT_W, GRID_BOTTOM, GREY);
+        FillSolid(hdc, 0, 0, CLIENT_W, GRID_BOTTOM, BgColour());
         RestoreDC(hdc, -1);
         for (i = 0; i < NUM_DESKS; i++)
         {
@@ -760,14 +828,28 @@ void PagerPaint(HWND hwnd)
     wsprintf(text, Str(IDS_WINLIST), ListDesk() + 1, g_listCount);
     old = SelectObject(hdc, g_fontBold);
     SetBkMode(hdc, OPAQUE);
-    SetBkColor(hdc, GREY);
-    SetTextColor(hdc, RGB(0, 0, 0));
+    SetBkColor(hdc, BgColour());
+    SetTextColor(hdc, TextColour());
     SetRect(&rc, 0, GRID_BOTTOM, CLIENT_W, LIST_Y);
     ExtTextOut(hdc, MARGIN, HEADER_Y + 1, ETO_OPAQUE, &rc, text, lstrlen(text), NULL);
     wsprintf(text, Str(IDS_MINLIST), g_minCount);
     SetRect(&rc, 0, LIST_Y + LIST_H, CLIENT_W, MINLIST_Y);
     ExtTextOut(hdc, MARGIN, MINHDR_Y + 1, ETO_OPAQUE, &rc, text, lstrlen(text), NULL);
     SetBkMode(hdc, TRANSPARENT);
+    /* With CTL3D the lists are sunken, like in its dialogs: by CTL3D itself
+       if it took them, otherwise drawn here. */
+    if (Ctl3dActive() && !g_lists3d)
+    {
+        int k;
+        for (k = 0; k < 2; k++)
+        {
+            int t = k ? MINLIST_Y : LIST_Y, b = t + (k ? MINLIST_H : LIST_H);
+            FillSolid(hdc, MARGIN - 1, t - 1, CLIENT_W - MARGIN + 1, t, GetSysColor(COLOR_BTNSHADOW));
+            FillSolid(hdc, MARGIN - 1, t - 1, MARGIN, b + 1, GetSysColor(COLOR_BTNSHADOW));
+            FillSolid(hdc, MARGIN - 1, b, CLIENT_W - MARGIN + 1, b + 1, GetSysColor(COLOR_BTNHIGHLIGHT));
+            FillSolid(hdc, CLIENT_W - MARGIN, t - 1, CLIENT_W - MARGIN + 1, b + 1, GetSysColor(COLOR_BTNHIGHLIGHT));
+        }
+    }
 
     SelectObject(hdc, old);
     EndPaint(hwnd, &ps);
@@ -984,14 +1066,19 @@ BOOL PagerCreate(HWND hwnd)
 
     g_hwndList = CreateWindow("LISTBOX", "",
                               WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LBS_NOTIFY |
-                              LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT,  /* items are drawn unselected: the list is informative */
+                              LIST_OWNERDRAW | LBS_NOINTEGRALHEIGHT,  /* items are drawn unselected: the list is informative */
                               MARGIN, LIST_Y, CLIENT_W - 2 * MARGIN, LIST_H,
                               hwnd, (HMENU)ID_LIST, g_hInst, NULL);
     g_hwndMinList = CreateWindow("LISTBOX", "",
                               WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LBS_NOTIFY |
-                              LBS_OWNERDRAWFIXED | LBS_NOINTEGRALHEIGHT,
+                              LIST_OWNERDRAW | LBS_NOINTEGRALHEIGHT,
                               MARGIN, MINLIST_Y, CLIENT_W - 2 * MARGIN, MINLIST_H,
                               hwnd, (HMENU)ID_MINLIST, g_hInst, NULL);
+    /* With CTL3D, the lists are sunken by CTL3D itself, as in the
+       dialogs (D-151). */
+    g_lists3d = Ctl3dControl(g_hwndList);
+    if (!Ctl3dControl(g_hwndMinList))
+        g_lists3d = FALSE;
     return g_hwndList != NULL && g_hwndMinList != NULL;
 }
 

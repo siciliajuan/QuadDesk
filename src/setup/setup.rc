@@ -5,7 +5,11 @@
 #include <windows.h>
 #include "setupres.h"
 
-IDI_SETUP ICON "quaddesk.ico"
+#ifdef UNINSTALL
+IDI_SETUP ICON "UNINST.ICO"
+#else
+IDI_SETUP ICON "SETUP.ICO"
+#endif
 
 STRINGTABLE
 BEGIN

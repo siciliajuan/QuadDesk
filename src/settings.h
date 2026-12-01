@@ -48,5 +48,7 @@ BOOL PrefsDialog(HINSTANCE hInst, HWND owner, QDSETTINGS *s);
    (ctl3d.c). */
 void Ctl3dStart(HINSTANCE hInst);
 void Ctl3dStop(void);
+BOOL Ctl3dActive(void);             /* CTL3D.DLL is in use (D-151) */
+BOOL Ctl3dControl(HWND hwnd);       /* 3D look for one control */
 
 #endif

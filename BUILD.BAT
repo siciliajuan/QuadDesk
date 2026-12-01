@@ -74,9 +74,11 @@ wcc -q -bt=windows -ml -zw -ox -w4 -i=..\SRC -i=..\SRC\SETUP -DUNINSTALL -fo=uni
 if errorlevel 1 goto error
 wrc -q -r -bt=windows -i=..\SRC\SETUP -i=..\SRC -fo=setup.res ..\SRC\SETUP\SETUP.RC
 if errorlevel 1 goto error
+wrc -q -r -bt=windows -i=..\SRC\SETUP -i=..\SRC -dUNINSTALL -fo=uninst.res ..\SRC\SETUP\SETUP.RC
+if errorlevel 1 goto error
 wlink op q system windows name setup.exe option modname=QDSETUP option stack=8k option heapsize=4k file setup.obj library ddeml option resource=setup.res
 if errorlevel 1 goto error
-wlink op q system windows name qduninst.exe option modname=QDUNINST option stack=8k option heapsize=4k file uninst.obj library ddeml option resource=setup.res
+wlink op q system windows name qduninst.exe option modname=QDUNINST option stack=8k option heapsize=4k file uninst.obj library ddeml option resource=uninst.res
 if errorlevel 1 goto error
 
 echo Building QDCPLT.EXE (CPL test tool, not part of QuadDesk)
