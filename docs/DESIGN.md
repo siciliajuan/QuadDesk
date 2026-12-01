@@ -120,8 +120,8 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
 - **Look (D-151):** the pager looks like the dialogs and follows the colour
   scheme everywhere, chosen only by whether CTL3D.DLL is loaded. Without
   CTL3D: window-colour background (white) and flat black frames. With
-  CTL3D: button-face background (grey), cells and lists sunken with
-  CTL3D's 2 px pattern (the lists are made 3D by CTL3D itself). Texts in
+  CTL3D: button-face background (grey), cells with a bevel and an inner
+  black line (D-154) and lists made 3D by CTL3D itself. Texts in
   the system colours; list rows in the window colour. [decided]
 - **Cells:** label `Desktop N` plus the scaled thumbnail. Labels are like
   title bars: the active desktop's label in the active title bar colours
@@ -129,10 +129,11 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   always with its name in **bold**; the other labels in the inactive title
   bar colours with the name in normal weight. Without CTL3D the active cell
   has a double black frame and a 2 px line under its label; with CTL3D
-  every label covers the top of the sunken border, the whole width of the
-  cell, with a 1 px black frame, and the cells are otherwise alike, so the
-  label tells the active one apart. Clicking a cell switches to it.
-  [decided — D-151]
+  each cell has the 1 px outer bevel and, inside it, a black 1 px line all
+  round, and the label sits inside the bevel, the whole width of the cell,
+  its frame on that line, so cell and label are one piece; the cells are
+  otherwise alike, so the label tells the active one apart. Clicking a cell
+  switches to it. [decided — D-151, D-154]
 - **Lists:** the same 7 px before each list header (from the cells and
   from the first list), 7 px from a header to its list and 2 px of white
   at the top inside each list. [decided — D-151]

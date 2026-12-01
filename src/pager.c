@@ -696,10 +696,9 @@ static void PaintCell(HDC hdc, int desk)
     }
     else if (Ctl3dActive())
     {
-        /* sunken exactly as CTL3D draws its lists (2 px): outside shadow
-           top/left and highlight bottom/right; inside frame colour
-           top/left and button face bottom/right; the label covers the
-           top of it (D-151) */
+        /* sunken like CTL3D's controls (2 px): outside shadow top/left
+           and highlight bottom/right; inside, a line in the frame colour
+           (D-151, D-154) */
         int t = rc.top;
         FillSolid(hdc, rc.left, t, rc.right, t + 1, GetSysColor(COLOR_BTNSHADOW));
         FillSolid(hdc, rc.left, t, rc.left + 1, rc.bottom, GetSysColor(COLOR_BTNSHADOW));
@@ -707,8 +706,11 @@ static void PaintCell(HDC hdc, int desk)
         FillSolid(hdc, rc.right - 1, t, rc.right, rc.bottom, GetSysColor(COLOR_BTNHIGHLIGHT));
         FillSolid(hdc, rc.left + 1, t + 1, rc.right - 1, t + 2, FrameColour());
         FillSolid(hdc, rc.left + 1, t + 1, rc.left + 2, rc.bottom - 1, FrameColour());
-        FillSolid(hdc, rc.left + 1, rc.bottom - 2, rc.right - 1, rc.bottom - 1, GetSysColor(COLOR_BTNFACE));
-        FillSolid(hdc, rc.right - 2, t + 1, rc.right - 1, rc.bottom - 1, GetSysColor(COLOR_BTNFACE));
+        /* the inner line is black all round (not button face at the
+           bottom and right as in CTL3D's lists), so the label's frame
+           carries on down the right and along the bottom (D-154) */
+        FillSolid(hdc, rc.left + 1, rc.bottom - 2, rc.right - 1, rc.bottom - 1, FrameColour());
+        FillSolid(hdc, rc.right - 2, t + 1, rc.right - 1, rc.bottom - 1, FrameColour());
     }
     else
         Frame(hdc, rc.left + 1, rc.top + 1, rc.right - 1, rc.bottom - 1, FrameColour());
@@ -724,15 +726,15 @@ static void PaintCell(HDC hdc, int desk)
     line = (active && !Ctl3dActive()) ? 2 : 1;
     if (Ctl3dActive())
     {
-        /* With CTL3D the label covers the top of the sunken border, the
-           whole width of the cell, with a 1 px frame all round; the
-           thumbnail stays where it was (D-151). */
-        SetRect(&lr, rc.left, rc.top, rc.right, rc.top + 2 + LABEL_H);
+        /* With CTL3D the label sits inside the outer bevel, the whole
+           width of the cell, its 1 px frame on the cell's inner line, so
+           cell and label are one piece (D-154). */
+        SetRect(&lr, rc.left + 1, rc.top + 1, rc.right - 1, rc.top + 2 + LABEL_H);
         FillSolid(hdc, lr.left, lr.top, lr.right, lr.bottom,
                   GetSysColor(active && g_pagerActive ? COLOR_ACTIVECAPTION : COLOR_INACTIVECAPTION));
         Frame(hdc, lr.left, lr.top, lr.right, lr.bottom, FrameColour());
-        InflateRect(&lr, -1, -1);       /* text inside the frame */
-        lr.bottom += 1;                 /* (the "- line" below takes it) */
+        InflateRect(&lr, -1, -1);
+        lr.bottom += 1;
     }
     else
     {

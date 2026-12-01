@@ -291,20 +291,22 @@ PARTE D - ASPECTO NATIVO DEL PAGER
 
 Instala desde este disquete con A:\SETUP encima de la instalación que
 tengas (se actualiza conservando tu configuración). Es el aspecto que ya
-probaste con QDLOOK.IMG, ahora como el único de QuadDesk. Si aún tienes
-el experimental puesto, no importa: SETUP lo sustituye (puedes borrar
-C:\QUADDESK\QUADDESK.V06 si existe).
+probaste con QDLOOK.IMG y, con CTL3D, la opción D de QDLOOK3.IMG (D-154),
+ahora como el único de QuadDesk. Si aún tienes una prueba puesta, no
+importa: SETUP la sustituye (borra C:\QUADDESK\QUADDESK.V06 si existe).
 
 
 PRUEBA 20 - CON CTL3D
 ---------------------
   1. Arranca Windows con CTL3D.DLL en C:\WINDOWS\SYSTEM y abre el pager.
      - El fondo del pager es gris, como Preferencias y Acerca de.
-     - Las cuatro celdas, también la activa, se ven hundidas a los lados
-       y abajo (borde de 2 px).
+     - Las cuatro celdas, también la activa, tienen el bisel exterior
+       (gris arriba e izquierda, blanco abajo y derecha) y dentro una
+       línea negra de 1 px que rodea toda la celda.
      - Las dos listas se ven hundidas como las de los diálogos con CTL3D.
-     - La franja de cada celda ocupa todo el ancho, tapa el borde hundido
-       de arriba y tiene un marco negro de 1 px; el nombre, centrado.
+     - La franja de cada celda va dentro del bisel, a todo el ancho; su
+       marco negro es esa misma línea, así que franja y celda forman una
+       sola pieza y nada sobresale. El nombre, centrado.
   2. Con el foco en el pager:
      - la franja del escritorio activo, en el color de título activo y en
        negrita; las otras tres, en el de título inactivo y texto normal.
