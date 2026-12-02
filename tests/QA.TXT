@@ -14,7 +14,9 @@ Escritorios:   1  2
 
 0. PREPARACIÓN
 --------------
-  0.1 Copia en C:\QUADDESK: QUADDESK.EXE, QDHOOK.DLL y QDQA.EXE.
+  0.1 Instala QuadDesk con A:\SETUP del disquete de instalación (desde
+      la v0.6). QDQA.EXE va en su propio disquete (QDQA.IMG): cópialo
+      donde quieras, por ejemplo en C:\QUADDESK, o ejecútalo desde A:.
   0.2 Arranca Windows a 640x480, con el Administrador de programas
       abierto (ventana normal).
   0.3 Ejecuta QUADDESK.EXE. Ejecuta QDQA.EXE en el escritorio 1.

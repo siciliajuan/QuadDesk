@@ -658,9 +658,13 @@ static void PaintThumbnails(HDC hdc, int desk, const RECT *tr)
            v0.6, the others white; the line under the title bar separates
            it from the window (D-151). */
         FillSolid(hdc, l, t, l + w, t + h, GetSysColor(COLOR_WINDOW));
-        Frame(hdc, l, t, l + w, t + h, FrameColour());
+        /* A maximized window has its border off the screen in Windows
+           3.1, so its thumbnail has no frame (nor title bar, D-081): drawn
+           on the cell's border it made it look thicker, like the active
+           cell (D-156). */
         if (!CoreIsMaximized(wins[i]))
         {
+            Frame(hdc, l, t, l + w, t + h, FrameColour());
             FillSolid(hdc, l + 1, t + 1, l + w - 1, t + 3,
                       i == 0 ? DARKGREY : GetSysColor(COLOR_WINDOW));
             FillSolid(hdc, l + 1, t + 3, l + w - 1, t + 4, FrameColour());

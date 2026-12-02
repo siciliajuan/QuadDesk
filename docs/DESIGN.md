@@ -148,8 +148,9 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
 - Each thumbnail is a rectangle in the window colour with a frame and a
   strip that imitates the title bar: dark grey for the topmost window of
   the desktop, window colour (white) for the others (D-151); **maximized** windows are drawn without that
-  strip, because under the cell label it looked like a shadow. [decided —
-  D-081]
+  strip, because under the cell label it looked like a shadow (D-081), and
+  without the frame, because their border is off the screen and on the
+  cell's border it looked like the active cell's frame (D-156). [decided]
 - Minimized windows are **not drawn** as thumbnails (they are icons, not
   windows); they still appear in the window list. [decided — D-068]
 - Exception: Program Manager minimized **by QuadDesk** on leaving its
@@ -493,7 +494,7 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   "End Task" on a window of another desktop takes the user to that desktop;
   it should not. Probably the Task List activates the window before closing
   it, and QuadDesk follows the activation as for "Switch To". To
-  investigate: telling "End Task" from "Switch To".
+  investigate: telling "End Task" from "Switch To". **Kept as it is** (D-155): not a common scenario; the approach is noted in D-155 in case it comes back.
 - **Cascade or Tile with Program Manager open on another desktop**
   (D-120). From the Task List, on a desktop other than Program Manager's
   while its window is open there: Program Manager (an icon here) is not

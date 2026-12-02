@@ -315,7 +315,8 @@ PRUEBA 20 - CON CTL3D
        negrita.
   4. En las miniaturas, la ventana de arriba de cada escritorio tiene la
      barra de título gris oscuro y las demás, blanca. Las maximizadas, sin
-     barra.
+     barra y sin marco: la celda no parece más gruesa ni se confunde con
+     la activa (D-156).
 
 
 PRUEBA 21 - SIN CTL3D
