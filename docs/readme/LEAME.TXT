@@ -1,4 +1,4 @@
-QuadDesk 0.6 - Escritorios virtuales para Windows 3.1
+QuadDesk 1.0 - Escritorios virtuales para Windows 3.1
 =====================================================
 
 QuadDesk da a Windows 3.1 cuatro escritorios virtuales, en una cuadrícula

@@ -3,7 +3,7 @@
 A virtual desktop manager for **Windows 3.1**, designed for 640×480 and for
 retro computing enthusiasts.
 
-> **Status:** in development. v0.5 (preferences, Control Panel and languages) released; next, v0.6 (help, readme and setup).
+> **Status:** v1.0 released. Tested on a real 486 with Windows 3.1.
 
 ## What it does
 
@@ -31,6 +31,20 @@ desktop's cell in the pager, or use **Move to Desktop** in its system menu.
 Minimized applications are visible on every desktop: restore one and it
 opens on the desktop you are on. Program Manager is always at hand: open on
 its own desktop and an icon on the others.
+
+## Installation
+
+Download the floppy image (`quaddesk-1.0.img`) or the zip from the
+[releases](https://github.com/siciliajuan/quaddesk/releases), and run
+`A:\SETUP` from Windows (File > Run). Setup installs to `C:\QUADDESK` (or
+another directory), upgrades an existing installation keeping its
+settings, adds QuadDesk to the Control Panel and creates a QuadDesk group
+in Program Manager with QuadDesk, its help, the readme and the uninstaller.
+English and Spanish are installed; QuadDesk follows the language of
+Windows.
+
+QuadDesk uses CTL3D.DLL for the 3D look when it is installed (it is not
+included); without it, it has the plain Windows 3.1 look.
 
 ## Requirements
 

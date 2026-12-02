@@ -5,6 +5,6 @@
 #define VERSION_H
 
 #define APP_NAME     "QuadDesk"
-#define APP_VERSION  "0.6"
+#define APP_VERSION  "1.0"
 
 #endif

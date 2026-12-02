@@ -1,6 +1,10 @@
 # Changelog
 
-## v0.6 - Milestone 5: help, readme and setup (unreleased)
+## v1.0 - Help, readme, setup and native look (2026-12-02)
+
+The first complete version: milestone 5 (planned as v0.6, not released on
+its own) tested together with everything before it on a real 486.
+
 
 - About box as a dialog of its own, with the QuadDesk icon, the version
   and the address of the repository.

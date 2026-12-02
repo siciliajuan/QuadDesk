@@ -522,7 +522,7 @@ prepared properly (scenario, expected behaviour, design) before coding.
   pre-release: `v0.1` core, `v0.2` pager, `v0.3` pager improvements,
   `v0.4` moving windows, `v0.5` preferences/CPL/languages, `v0.6`
   help/readme/setup; `v1.0` when
-  everything is finished. [decided]
+  everything is finished. v0.6 went straight into v1.0 (D-157). [decided]
 - Repository name: `quaddesk`. [decided]
 
 ## 15. Milestone scope
@@ -601,4 +601,5 @@ issues to revisit").
 | 2b — Pager improvements (v0.3) | **Done.** Full QA (tests/QA.TXT) passed on the real 486 on 2026-11-27, except the known issues kept for after v1.0. |
 | 3 — Moving windows (v0.4) | **Done.** All tests (tests/HITO3.TXT) passed on the real 486 on 2026-11-28; three new issues kept for after v1.0 (D-120). |
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
-| 5 — Help, readme, setup (v0.6) | In progress: parts A and B passed on the real 486 on 2026-11-30 and part C (setup) on 2026-12-01; part D (native look of the pager, D-152) and the pager regression in test. |
+| 5 — Help, readme, setup (v0.6) | **Done.** All tests (tests/HITO5.TXT, parts A to D) and QA.TXT passed on the real 486 between 2026-11-30 and 2026-12-02. Released as part of v1.0, not on its own (D-157). |
+| v1.0 | **Released** on 2026-12-02, after a final check of the v1.0 floppy on the 486 (install over v0.6, About, uninstall, clean install). |

@@ -98,7 +98,7 @@ Spanish messages use *usted* (*Elija*), as Windows 3.1 does.
 | C2 | `Sets the shortcuts and options of QuadDesk virtual desktops.` | `Atajos y opciones de los escritorios virtuales de QuadDesk.` | At most 63 characters |
 | A1 | `About QuadDesk` | `Acerca de QuadDesk` | Caption of the About dialog (D-146), with the QuadDesk icon |
 | A2 | `QuadDesk` | `QuadDesk` | |
-| A3 | `Version %s` | `Versión %s` | `%s` = 0.6 |
+| A3 | `Version %s` | `Versión %s` | `%s` = APP_VERSION (1.0) |
 | A4 | `Virtual desktops for Windows 3.1` | `Escritorios virtuales para Windows 3.1` | |
 | A5 | `Copyright © 2026 Juan Sicilia` | `Copyright © 2026 Juan Sicilia` | |
 | A6 | `Released under the MIT License.` | `Publicado con la licencia MIT.` | |

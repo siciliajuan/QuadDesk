@@ -1,4 +1,4 @@
-QuadDesk 0.6 - Virtual desktops for Windows 3.1
+QuadDesk 1.0 - Virtual desktops for Windows 3.1
 ===============================================
 
 QuadDesk gives Windows 3.1 four virtual desktops, arranged in a 2x2 grid.

@@ -654,8 +654,8 @@ static void PaintThumbnails(HDC hdc, int desk, const RECT *tr)
         if (w < 3) w = 3;
         if (h < 3) h = 3;
 
-        /* The topmost window of the desktop with the grey title bar of
-           v0.6, the others white; the line under the title bar separates
+        /* The topmost window of the desktop with a dark grey title bar
+           (as before D-151), the others white; the line under the title bar separates
            it from the window (D-151). */
         FillSolid(hdc, l, t, l + w, t + h, GetSysColor(COLOR_WINDOW));
         /* A maximized window has its border off the screen in Windows
