@@ -1,6 +1,6 @@
 # QuadDesk
 
-A virtual desktop manager for **Windows 3.1**, designed for 640×480 and for
+A virtual desktop manager for **Windows 3.1 and 3.11**, full tested for 640×480, 800x600 and 1024x768. Build for
 retro computing enthusiasts.
 
 > **Status:** v1.0 released. Tested on a real 486 with Windows 3.1.
