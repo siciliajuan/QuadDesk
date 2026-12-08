@@ -1,9 +1,21 @@
-# QuadDesk
+# QuadDesk - Virtual Desktops for Windows 3.1 and Windows 3.11
 
-A virtual desktop manager for **Windows 3.1 and 3.11**, full tested for 640×480, 800x600 and 1024x768. Build for
-retro computing enthusiasts.
+QuadDesk is a free, open-source virtual desktop manager for **Windows 3.1 and Windows 3.11**.
+
+It brings modern multi-desktop functionality to 16 bit Windows, allowing you to organise your applications across four independent virtual desktops arranged in a convenient 2x2 layout.
 
 > **Status:** v1.0 released. Tested on a real 486 with Windows 3.1.
+
+## Features
+
+* Four independent virtual desktops
+* Live 2x2 desktop overview (pager)
+* Quickly switch between desktops
+* Keyboard shortcuts
+* Native win16 application
+* Fully tested on 640x480, 800x600 and 1024x768 resolutions. IT's design to fit any resolution
+* Compatible with period-correct 1992 hardware and emulator
+
 
 ## What it does
 
