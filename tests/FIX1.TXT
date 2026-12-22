@@ -4,17 +4,23 @@ Install from the QDFIX1 floppy (SETUP.EXE updates the installed copy).
 
 Rule (Juan): after minimizing the window with the focus, you stay on this
 desktop. The focus goes to the window that had it on THIS desktop before
-(if it is still open here - the pager and Program Manager count only if
-you had them active here). If there is none, it goes to the icon of the
+(if it is still open here; Program Manager only if it is open here).
+If there is none, it goes to the icon of the
 application just minimized. Windows' own choice does not count.
 
-Start every test with Program Manager minimized (an icon), unless the
-test says otherwise, and without clicking the pager.
+The pager is a window like any other here (Juan): if it had the focus on
+this desktop before, it gets it back - also when it got it because
+QuadDesk started.
+
+Start every test with Program Manager and the pager minimized (icons),
+unless the test says otherwise.
 
 1. Desktop 1: open Clock. Desktop 2: open Notepad, click it.
    Ctrl+Alt+Shift+Left to desktop 1, click Clock, minimize Clock.
    Expected: you stay on desktop 1; Clock's icon has the focus
    (its label is highlighted). Before the fix: jump to desktop 2.
+   (Fifth build, pager minimized: OK - Juan. With the pager open and
+   active since QuadDesk started, the pager gets the focus: wanted.)
 
 1b. Same as 1, but with Program Manager open on desktop 1: click it,
     then click Clock, minimize Clock.
@@ -24,7 +30,8 @@ test says otherwise, and without clicking the pager.
    Back to desktop 1: click File Manager, then Clock. Minimize Clock.
    Expected: you stay on desktop 1 and File Manager gets the focus.
 
-3. Pager open. As in test 1, but on desktop 1 click the pager and then
+3. Pager open (restore it first). As in test 1, but on desktop 1 click
+   the pager and then
    Clock. Minimize Clock. Expected: stay on desktop 1; pager focused.
 
 4. Regression: right after test 1, Task List (Ctrl+Esc) -> Switch To
