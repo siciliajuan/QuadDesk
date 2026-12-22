@@ -84,6 +84,7 @@ static int       g_count   = 0;
 static HWND      g_focus[NUM_DESKS];   /* last active window of each desktop */
 static HWND      g_lastActive;         /* last activation accepted on the
                                           current desktop (pager included) */
+static BOOL      g_lastOpen;           /* g_lastActive was not an icon then */
 static HWND      g_minWnd;             /* g_lastActive, just minimized      */
 static DWORD     g_minTick;            /* when that was seen (D-158)        */
 #define MINIMIZE_MS  1000
@@ -572,13 +573,21 @@ static void PmUndoExitRestore(void)
     g_pmExitRestored = FALSE;
 }
 
+/* Every change of g_lastActive goes through here, so a minimize can be
+   told apart from an icon that was already active (D-158). */
+static void SetLastActive(HWND h)
+{
+    g_lastActive = h;
+    g_lastOpen   = h && !IsIconic(h);
+}
+
 /* Gives the focus back to the window that was active on the current
    desktop when the user left it. If that window no longer exists, the
    topmost window of the desktop is activated instead, then Program Manager
    (open here or as an icon, which is on every desktop), and QuadDesk as a
    last resort, so keyboard input never goes to a window that is off
    screen. */
-void ActivateTopWindow(void)
+static void ActivateTopRaw(void)
 {
     HWND h = g_focus[g_current];
     HWND pm = PmWindow();
@@ -626,6 +635,16 @@ void ActivateTopWindow(void)
     SetActiveWindow(pm ? pm : g_hwndMain);
 }
 
+/* QuadDesk's own activations are not reported back by the hook (they are
+   made while switching), so the window chosen is also remembered here: the
+   detection of a minimize (D-158) depends on g_lastActive being right, for
+   example after "Move to Desktop" or after minimizing the pager. */
+void ActivateTopWindow(void)
+{
+    ActivateTopRaw();
+    SetLastActive(GetActiveWindow());
+}
+
 /* Gives the focus back to the last window activated on the current
    desktop (the pager included), or to the desktop's usual window if that
    one is gone (D-106, D-107). */
@@ -646,14 +665,13 @@ static void RestoreLastActive(void)
     else
         ActivateTopWindow();
     QDSetSwitching(FALSE);
+    SetLastActive(GetActiveWindow());
 }
 
 /* The window that had the focus on this desktop was just minimized, and
-   Windows 3.1 gave the focus to the previously active window, which lives
-   on another desktop. The user stays here (D-158) and the focus goes to
-   the icon of the application just minimized. (When the previous window is
-   on this desktop, the pager included, Windows activates it and QuadDesk
-   does nothing.) */
+   Windows 3.1 gave the focus to the previously active window, which is not
+   open on this desktop (D-158): the user stays here and the focus goes to
+   the icon of the application just minimized. */
 static void FocusAfterMinimize(HWND minimized)
 {
     QDSetSwitching(TRUE);
@@ -662,7 +680,7 @@ static void FocusAfterMinimize(HWND minimized)
     else
         ActivateTopWindow();
     QDSetSwitching(FALSE);
-    g_lastActive = GetActiveWindow();
+    SetLastActive(GetActiveWindow());
     g_minWnd = NULL;
 }
 
@@ -816,7 +834,7 @@ static void DoSwitch(int desk, BOOL nav)
             PagerRestoreDepth();
     }
     QDSetSwitching(FALSE);
-    g_lastActive = GetActiveWindow();
+    SetLastActive(GetActiveWindow());
     PagerRefresh();
 }
 
@@ -865,12 +883,37 @@ static void OnActivate(HWND h)
     if (r && GetTickCount() - r->born < NEW_WINDOW_MS)
         return;                 /* just created: Windows activated it */
 
+    /* The window that had the focus here was just minimized and Windows
+       activated the previously active one (D-158). It keeps the focus only
+       if it is open on this desktop (the pager and Program Manager open
+       here included). Anything else - a window parked on another desktop,
+       Program Manager's icon, the icon of another application - is not the
+       user's choice: the user stays here and the focus goes to the icon of
+       the application just minimized. */
+    if (g_minWnd && h != g_minWnd && g_minWnd == g_lastActive &&
+        IsWindow(g_minWnd) && IsIconic(g_minWnd) &&
+        GetTickCount() - g_minTick < MINIMIZE_MS)
+    {
+        HWND root = RootOwner(h);
+        WINREC *rr = FindRec(root);
+        HWND pm = PmWindow();
+        BOOL here = !IsIconic(root) &&
+                    (root == g_hwndMain ||
+                     (rr && !rr->parked && rr->desk == g_current) ||
+                     (root == pm && g_pmHome == g_current));
+        if (!here)
+        {
+            FocusAfterMinimize(g_minWnd);
+            return;
+        }
+    }
+
     /* Remember the last window activated on this desktop (D-106). */
     if (h == g_hwndMain ||
         (r && !r->parked && r->desk == g_current) ||
         (h == PmWindow() && !IsIconic(h) && g_pmHome == g_current))
     {
-        g_lastActive = h;
+        SetLastActive(h);
         if (!IsIconic(h))
             g_minWnd = NULL;            /* a new choice: forget the minimize */
     }
@@ -884,16 +927,6 @@ static void OnActivate(HWND h)
          GetTickCount() - QDLastSysModal() < SYSMODAL_MS))
     {
         RestoreLastActive();
-        return;
-    }
-
-    /* The window that had the focus here was just minimized and Windows
-       activated the previous one, on another desktop: no jump (D-158). */
-    if (r && r->parked && r->desk != g_current &&
-        g_minWnd && g_minWnd == g_lastActive && IsIconic(g_minWnd) &&
-        GetTickCount() - g_minTick < MINIMIZE_MS)
-    {
-        FocusAfterMinimize(g_minWnd);
         return;
     }
 
@@ -1289,11 +1322,11 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         /* The window with the focus on this desktop has just been
            minimized: the activation Windows makes next is not the user's
            choice (D-158). */
-        if (g_lastActive && g_lastActive != g_minWnd &&
-            IsWindow(g_lastActive) && IsIconic(g_lastActive))
+        if (g_lastOpen && IsWindow(g_lastActive) && IsIconic(g_lastActive))
         {
-            g_minWnd  = g_lastActive;
-            g_minTick = GetTickCount();
+            g_lastOpen = FALSE;
+            g_minWnd   = g_lastActive;
+            g_minTick  = GetTickCount();
         }
         ParkStrays();
         PagerRefresh();
