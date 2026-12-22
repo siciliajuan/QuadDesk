@@ -1,0 +1,29 @@
+QuadDesk - trial QDFIX1b (D-158): minimizing never changes desktop
+===================================================================
+Install from the QDFIX1 floppy (SETUP.EXE updates the installed copy).
+Rule: if the window that had the focus before the minimized one is on
+another desktop, you stay here and the minimized icon gets the focus.
+If it is on this desktop (pager included), it gets the focus.
+
+1. Desktop 1: open Clock. Desktop 2: open Notepad, click it.
+   Ctrl+Alt+Shift+Left to desktop 1, click Clock, minimize Clock.
+   Expected: you stay on desktop 1; Clock's icon has the focus
+   (its label is highlighted). Before the fix: jump to desktop 2.
+
+2. Desktop 1: open Clock and File Manager. Desktop 2: click Notepad.
+   Back to desktop 1: click File Manager, then Clock. Minimize Clock.
+   Expected: you stay on desktop 1 and File Manager gets the focus.
+
+3. Pager open. As in test 1, but on desktop 1 click the pager and then
+   Clock. Minimize Clock. Expected: stay on desktop 1; pager focused.
+
+4. Regression: right after test 1, Task List (Ctrl+Esc) -> Switch To
+   Notepad. Expected: jump to desktop 2 with Notepad active.
+
+5. Regression: restore Clock's icon on desktop 1, then minimize it again.
+   Expected: same result as test 1 (no jump).
+
+6. Alt+Tab after the fix: repeat test 1 (Clock's icon has the focus on
+   desktop 1). Press Alt+Tab once (hold Alt, press Tab, release).
+   Expected: jump to desktop 2 with Notepad active; Clock stays an icon.
+   This jump is wanted: the user chose the previous window (D-061).

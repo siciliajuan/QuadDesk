@@ -84,6 +84,9 @@ static int       g_count   = 0;
 static HWND      g_focus[NUM_DESKS];   /* last active window of each desktop */
 static HWND      g_lastActive;         /* last activation accepted on the
                                           current desktop (pager included) */
+static HWND      g_minWnd;             /* g_lastActive, just minimized      */
+static DWORD     g_minTick;            /* when that was seen (D-158)        */
+#define MINIMIZE_MS  1000
 static DWORD     g_sysModalTick;       /* last time a system-modal box was
                                           seen on screen                    */
 #define SYSMODAL_MS  1000
@@ -645,6 +648,24 @@ static void RestoreLastActive(void)
     QDSetSwitching(FALSE);
 }
 
+/* The window that had the focus on this desktop was just minimized, and
+   Windows 3.1 gave the focus to the previously active window, which lives
+   on another desktop. The user stays here (D-158) and the focus goes to
+   the icon of the application just minimized. (When the previous window is
+   on this desktop, the pager included, Windows activates it and QuadDesk
+   does nothing.) */
+static void FocusAfterMinimize(HWND minimized)
+{
+    QDSetSwitching(TRUE);
+    if (IsWindow(minimized) && IsWindowVisible(minimized))
+        SetActiveWindow(minimized);
+    else
+        ActivateTopWindow();
+    QDSetSwitching(FALSE);
+    g_lastActive = GetActiveWindow();
+    g_minWnd = NULL;
+}
+
 /* Called periodically: a dialog or message box opened by an application
    that lives on another desktop is parked with its owner, so it stays on
    that desktop until the user goes there. */
@@ -848,7 +869,11 @@ static void OnActivate(HWND h)
     if (h == g_hwndMain ||
         (r && !r->parked && r->desk == g_current) ||
         (h == PmWindow() && !IsIconic(h) && g_pmHome == g_current))
+    {
         g_lastActive = h;
+        if (!IsIconic(h))
+            g_minWnd = NULL;            /* a new choice: forget the minimize */
+    }
 
     /* A system-modal box was just closed: Windows gives the focus back to
        its owner, which may be on another desktop. The box was shown here,
@@ -859,6 +884,16 @@ static void OnActivate(HWND h)
          GetTickCount() - QDLastSysModal() < SYSMODAL_MS))
     {
         RestoreLastActive();
+        return;
+    }
+
+    /* The window that had the focus here was just minimized and Windows
+       activated the previous one, on another desktop: no jump (D-158). */
+    if (r && r->parked && r->desk != g_current &&
+        g_minWnd && g_minWnd == g_lastActive && IsIconic(g_minWnd) &&
+        GetTickCount() - g_minTick < MINIMIZE_MS)
+    {
+        FocusAfterMinimize(g_minWnd);
         return;
     }
 
@@ -1251,6 +1286,15 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         MSG m;
         while (PeekMessage(&m, hwnd, WM_QD_CHANGED, WM_QD_CHANGED, PM_REMOVE))
             ;
+        /* The window with the focus on this desktop has just been
+           minimized: the activation Windows makes next is not the user's
+           choice (D-158). */
+        if (g_lastActive && g_lastActive != g_minWnd &&
+            IsWindow(g_lastActive) && IsIconic(g_lastActive))
+        {
+            g_minWnd  = g_lastActive;
+            g_minTick = GetTickCount();
+        }
         ParkStrays();
         PagerRefresh();
         return 0;
