@@ -505,6 +505,23 @@ proven on real hardware · **[proposed]** suggested, waiting for approval ·
   some corner cases it is drawn above other windows and does not come
   back to its remembered position; it works well in general.
 
+- **An application that changes its own state while parked** (D-160). A
+  window parked on another desktop that minimizes itself: its icon shows,
+  but restoring it opens the window off screen, because Windows saves the
+  parked (off-screen) position as its normal position. One that maximizes
+  itself comes to the current desktop, and off screen when restored. Only
+  when the application does it by itself (the user cannot reach a parked
+  window). Way to fix: correct the normal position with
+  Get/SetWindowPlacement when Sync() sees the change (the branch meant
+  for it in Sync() never runs, and WINREC.iconic is always FALSE since
+  D-096). Test it with a QDQA button "minimize itself in 5 s".
+- **Code review of 2026-12-22, ideas for later** (D-160): one function
+  for "open on this desktop" (written six times with different
+  conditions), one place to give the focus, the window state made explicit
+  with transitions detected in Sync(), Program Manager as a small state
+  machine, a "States and focus" section in tests/QA.TXT and host-side unit
+  tests of the focus rule. Not urgent.
+
 These are accepted for v1.0 and must not be forgotten: each one has to be
 prepared properly (scenario, expected behaviour, design) before coding.
 
@@ -603,3 +620,4 @@ issues to revisit").
 | 4 — Preferences, CPL, languages (v0.5) | **Done.** All tests (tests/HITO4.TXT, parts A, B and C) and QA.TXT passed on the real 486 on 2026-11-28. |
 | 5 — Help, readme, setup (v0.6) | **Done.** All tests (tests/HITO5.TXT, parts A to D) and QA.TXT passed on the real 486 between 2026-11-30 and 2026-12-02. Released as part of v1.0, not on its own (D-157). |
 | v1.0 | **Released** on 2026-12-02, after a final check of the v1.0 floppy on the 486 (install over v0.6, About, uninstall, clean install). |
+| v1.1 | **Release candidate** (2026-12-22): focus after minimizing, after "Move to Desktop" and on arrival (D-158, D-159). QDFIX1 QA passed on the 486; pending: test 15 of tests/FIX1.TXT and a check of the v1.1 floppy (upgrade from 1.0, About). |

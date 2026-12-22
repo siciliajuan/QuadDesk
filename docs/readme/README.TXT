@@ -1,4 +1,4 @@
-QuadDesk 1.0 - Virtual desktops for Windows 3.1
+QuadDesk 1.1 - Virtual desktops for Windows 3.1
 ===============================================
 
 QuadDesk gives Windows 3.1 four virtual desktops, arranged in a 2x2 grid.
@@ -130,6 +130,10 @@ CONTENTS
       - or open the Task List (Ctrl+Esc) and choose Cascade or Tile.
     When QuadDesk exits normally, or Windows shuts down, every window is
     brought back automatically.
+
+  - A program that minimizes or maximizes itself while it is on another
+    desktop can open off the screen when you restore it. Start QuadDesk
+    again, or choose Cascade in the Task List, to bring it back.
 
 
 8. UNINSTALLING

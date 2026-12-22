@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.1 - Focus that stays on your desktop (2026-12-22)
+
+- Minimizing the window with the focus never takes you to another
+  desktop. Windows 3.1 gave the focus to the previously active window,
+  which could be on another desktop (QuadDesk then jumped there) or an
+  icon. Now the focus goes to the window you used before on this desktop,
+  if it is still open here (the pager too), or else to the icon you just
+  minimized (D-158).
+- "Move to Desktop" gives the focus to the window you used before on this
+  desktop.
+- Coming back to a desktop where you left an icon with the focus: the
+  icon keeps it only if no window is open there; otherwise the last window
+  you used there gets it (D-159).
+- Known issue: an application that minimizes or maximizes itself while it
+  is on another desktop can open off screen when restored (DESIGN.md,
+  section 13).
+
 ## v1.0 - Help, readme, setup and native look (2026-12-02)
 
 The first complete version: milestone 5 (planned as v0.6, not released on

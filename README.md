@@ -3,7 +3,7 @@
 A virtual desktop manager for **Windows 3.1**, designed for 640×480 and for
 retro computing enthusiasts.
 
-> **Status:** v1.0 released. Tested on a real 486 with Windows 3.1.
+> **Status:** v1.1 released. Tested on a real 486 with Windows 3.1.
 
 ## What it does
 
@@ -34,7 +34,7 @@ its own desktop and an icon on the others.
 
 ## Installation
 
-Download the floppy image (`quaddesk-1.0.img`) or the zip from the
+Download the floppy image (`quaddesk-1.1.img`) or the zip from the
 [releases](https://github.com/siciliajuan/quaddesk/releases), and run
 `A:\SETUP` from Windows (File > Run). Setup installs to `C:\QUADDESK` (or
 another directory), upgrades an existing installation keeping its

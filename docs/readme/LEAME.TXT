@@ -1,4 +1,4 @@
-QuadDesk 1.0 - Escritorios virtuales para Windows 3.1
+QuadDesk 1.1 - Escritorios virtuales para Windows 3.1
 =====================================================
 
 QuadDesk da a Windows 3.1 cuatro escritorios virtuales, en una cuadrícula
@@ -139,6 +139,11 @@ CONTENIDO
       - o abra la Lista de tareas (Ctrl+Esc) y elija Cascada o Mosaico.
     Cuando QuadDesk se cierra con normalidad, o al salir de Windows,
     todas las ventanas vuelven solas.
+
+  - Un programa que se minimiza o se maximiza solo mientras está en otro
+    escritorio puede abrirse fuera de la pantalla al restaurarlo. Vuelva
+    a abrir QuadDesk, o elija Cascada en la Lista de tareas, para
+    recuperarlo.
 
 
 8. DESINSTALACIÓN

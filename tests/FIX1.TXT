@@ -1,4 +1,4 @@
-QuadDesk - trial QDFIX1, fifth build (D-158): minimizing never changes desktop
+QuadDesk - trial QDFIX1 and v1.1 (D-158, D-159): minimizing never changes desktop
 ==================================================================
 Install from the QDFIX1 floppy (SETUP.EXE updates the installed copy).
 
@@ -93,3 +93,12 @@ unless the test says otherwise.
     Expected: stay on desktop 1; its icon has the focus.
 
 14. Regression: repeat tests 1 to 12.
+
+v1.1 candidate (D-159, focus on arrival):
+
+15. Desktop 1: open Clock and File Manager; click File Manager, then
+    Clock; minimize Clock (File Manager gets the focus); click Clock's
+    icon. Go to desktop 2 and back to desktop 1.
+    Expected: File Manager has the focus, not Clock's icon.
+    15b. Close File Manager, click Clock's icon, go to desktop 2 and back.
+    Expected: Clock's icon keeps the focus (no window open on desktop 1).

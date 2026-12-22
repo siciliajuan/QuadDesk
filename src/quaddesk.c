@@ -690,6 +690,7 @@ static void NoteLastActiveState(void)
 static void ActivateTopRaw(void)
 {
     HWND h = g_focus[g_current];
+    HWND icon = NULL;
     HWND pm = PmWindow();
     HWND p = g_pending[g_current];
 
@@ -713,10 +714,28 @@ static void ActivateTopRaw(void)
         WINREC *r = FindRec(h);
         if (r == NULL)
             r = FindRec(RootOwner(h));
-        if ((r && r->desk == g_current && !r->parked) ||
-            (h == pm && !IsIconic(pm) && g_pmHome == g_current))
+        if (IsIconic(RootOwner(h)))
+        {
+            /* The user left an icon with the focus (D-159): it keeps it
+               only if no window is open on this desktop; otherwise the
+               focus goes to the last open window used here. */
+            if (r && r->desk == g_current)
+                icon = h;
+        }
+        else if ((r && r->desk == g_current && !r->parked) ||
+                 (h == pm && g_pmHome == g_current))
         {
             SetActiveWindow(h);
+            return;
+        }
+    }
+
+    if (icon)
+    {
+        HWND last = PrevFocusHere(NULL);
+        if (last)
+        {
+            FocusOn(last);
             return;
         }
     }
@@ -732,7 +751,7 @@ static void ActivateTopRaw(void)
         }
     }
 
-    SetActiveWindow(pm ? pm : g_hwndMain);
+    SetActiveWindow(icon ? icon : (pm ? pm : g_hwndMain));
 }
 
 /* QuadDesk's own activations are not reported back by the hook (they are
