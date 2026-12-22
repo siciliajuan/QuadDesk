@@ -87,6 +87,10 @@ static HWND      g_lastActive;         /* last activation accepted on the
 static BOOL      g_lastOpen;           /* g_lastActive was not an icon then */
 static HWND      g_minWnd;             /* g_lastActive, just minimized      */
 static DWORD     g_minTick;            /* when that was seen (D-158)        */
+#define HIST_N  8
+static HWND      g_hist[NUM_DESKS][HIST_N]; /* windows that had the focus
+                                          on each desktop, most recent first
+                                          (D-158)                          */
 #define MINIMIZE_MS  1000
 static DWORD     g_sysModalTick;       /* last time a system-modal box was
                                           seen on screen                    */
@@ -331,6 +335,7 @@ BOOL CALLBACK _export AddNewProc(HWND h, LPARAM lParam)
      Arrange Icons) to the current desktop,
    - keeps owned windows (dialogs) on their owner's desktop. */
 static void Unpark(WINREC *r);
+static void HistPrune(void);
 
 static void Sync(void)
 {
@@ -340,6 +345,7 @@ static void Sync(void)
     for (i = g_count - 1; i >= 0; i--)
         if (!IsWindow(g_win[i].hwnd))
             RemoveRec(i);
+    HistPrune();
 
     lpProc = MakeProcInstance((FARPROC)AddNewProc, g_hInst);
     EnumWindows((WNDENUMPROC)lpProc, 0L);
@@ -575,10 +581,104 @@ static void PmUndoExitRestore(void)
 
 /* Every change of g_lastActive goes through here, so a minimize can be
    told apart from an icon that was already active (D-158). */
+/* The focus history of the current desktop: h goes first. */
+static void HistPush(HWND h)
+{
+    HWND *hist = g_hist[g_current];
+    int i, j;
+
+    if (h == NULL)
+        return;
+    for (i = 0; i < HIST_N - 1 && hist[i] != h; i++)
+        ;
+    for (j = i; j > 0; j--)
+        hist[j] = hist[j - 1];
+    hist[0] = h;
+}
+
+/* Forgets windows that no longer exist (their handles can be reused). */
+static void HistPrune(void)
+{
+    int d, i, j;
+
+    for (d = 0; d < NUM_DESKS; d++)
+        for (i = j = 0; i < HIST_N; i++)
+        {
+            HWND h = g_hist[d][i];
+            g_hist[d][i] = NULL;
+            if (h && IsWindow(h))
+                g_hist[d][j++] = h;
+        }
+}
+
 static void SetLastActive(HWND h)
 {
     g_lastActive = h;
     g_lastOpen   = h && !IsIconic(h);
+    HistPush(h);
+}
+
+/* TRUE if h (or the window that owns it) is open on the current desktop:
+   a window of this desktop that is not an icon, Program Manager open
+   here, or the pager. */
+static BOOL IsOpenHere(HWND h)
+{
+    HWND root, pm = PmWindow();
+    WINREC *r;
+
+    if (h == NULL || !IsWindow(h) || !IsWindowVisible(h))
+        return FALSE;
+    root = RootOwner(h);
+    if (IsIconic(root) || !IsWindowVisible(root))
+        return FALSE;
+    if (root == g_hwndMain)
+        return TRUE;
+    if (root == pm)
+        return g_pmHome == g_current;
+    r = FindRec(root);
+    return r && !r->parked && r->desk == g_current;
+}
+
+/* The window that had the focus on this desktop before `gone` (just
+   minimized or sent to another desktop) and is still open here, or NULL
+   (D-158). */
+static HWND PrevFocusHere(HWND gone)
+{
+    HWND *hist = g_hist[g_current];
+    int i;
+
+    for (i = 0; i < HIST_N; i++)
+        if (hist[i] && RootOwner(hist[i]) != gone && IsOpenHere(hist[i]))
+            return hist[i];
+    return NULL;
+}
+
+/* Gives the focus to h (to its dialog, if it has one open). */
+static void FocusOn(HWND h)
+{
+    HWND a = IsIconic(h) ? h : GetLastActivePopup(h);
+    SetActiveWindow(a ? a : h);
+}
+
+/* Called on every change the hook reports (a window minimized, restored,
+   maximized, created or closed). The window with the focus may change state
+   without a new activation - an active icon restored with a double click,
+   for example - so its state is followed here, not only when it is
+   activated. When it has just gone from open to icon, the activation
+   Windows makes next is not the user's choice (D-158). */
+static void NoteLastActiveState(void)
+{
+    BOOL open;
+
+    if (g_lastActive == NULL || !IsWindow(g_lastActive))
+        return;
+    open = !IsIconic(g_lastActive);
+    if (g_lastOpen && !open)
+    {
+        g_minWnd  = g_lastActive;
+        g_minTick = GetTickCount();
+    }
+    g_lastOpen = open;
 }
 
 /* Gives the focus back to the window that was active on the current
@@ -653,11 +753,14 @@ static void RestoreLastActive(void)
     HWND last = g_lastActive;
     WINREC *lr = last ? FindRec(last) : NULL;
     HWND pm = PmWindow();
+    /* An icon is on every desktop (D-096), so an icon that had the focus
+       gets it back wherever its application lives. */
     BOOL ok = last && IsWindow(last) && IsWindowVisible(last) &&
-              !IsIconic(last) &&
-              (last == g_hwndMain ||
-               (lr && lr->desk == g_current && !lr->parked) ||
-               (last == pm && g_pmHome == g_current));
+              (IsIconic(last) ?
+                  (last == g_hwndMain || lr != NULL || last == pm) :
+                  (last == g_hwndMain ||
+                   (lr && lr->desk == g_current && !lr->parked) ||
+                   (last == pm && g_pmHome == g_current)));
 
     QDSetSwitching(TRUE);
     if (ok)
@@ -668,15 +771,14 @@ static void RestoreLastActive(void)
     SetLastActive(GetActiveWindow());
 }
 
-/* The window that had the focus on this desktop was just minimized, and
-   Windows 3.1 gave the focus to the previously active window, which is not
-   open on this desktop (D-158): the user stays here and the focus goes to
-   the icon of the application just minimized. */
-static void FocusAfterMinimize(HWND minimized)
+/* The window that had the focus on this desktop was just minimized (D-158):
+   the user stays here, and the focus goes to `target` - the window that
+   had the focus here before it, or the icon just minimized. */
+static void FocusAfterMinimize(HWND target)
 {
     QDSetSwitching(TRUE);
-    if (IsWindow(minimized) && IsWindowVisible(minimized))
-        SetActiveWindow(minimized);
+    if (IsWindow(target) && IsWindowVisible(target))
+        FocusOn(target);
     else
         ActivateTopWindow();
     QDSetSwitching(FALSE);
@@ -880,38 +982,46 @@ static void OnActivate(HWND h)
     if (!IsWindow(h))
         return;
     r = FindRec(h);
+    if (r == NULL && h != g_hwndMain && h != PmWindow())
+    {
+        Sync();                 /* a window so new QuadDesk has not seen it */
+        r = FindRec(h);
+    }
     if (r && GetTickCount() - r->born < NEW_WINDOW_MS)
-        return;                 /* just created: Windows activated it */
+    {
+        /* Just created: Windows activated it. No jump, but if it opened on
+           this desktop it is now the window with the focus (D-158). */
+        if (!r->parked && r->desk == g_current)
+            SetLastActive(h);
+        return;
+    }
 
     /* The window that had the focus here was just minimized and Windows
-       activated the previously active one (D-158). It keeps the focus only
-       if it is open on this desktop (the pager and Program Manager open
-       here included). Anything else - a window parked on another desktop,
-       Program Manager's icon, the icon of another application - is not the
-       user's choice: the user stays here and the focus goes to the icon of
-       the application just minimized. */
+       activated another one (D-158). Windows' choice does not count: the
+       focus goes to the window that had it on this desktop before (the
+       pager and Program Manager included, if the user had them active
+       here) and is still open here; if there is none, to the icon just
+       minimized. The user always stays on this desktop. */
     if (g_minWnd && h != g_minWnd && g_minWnd == g_lastActive &&
         IsWindow(g_minWnd) && IsIconic(g_minWnd) &&
         GetTickCount() - g_minTick < MINIMIZE_MS)
     {
-        HWND root = RootOwner(h);
-        WINREC *rr = FindRec(root);
-        HWND pm = PmWindow();
-        BOOL here = !IsIconic(root) &&
-                    (root == g_hwndMain ||
-                     (rr && !rr->parked && rr->desk == g_current) ||
-                     (root == pm && g_pmHome == g_current));
-        if (!here)
+        HWND target = PrevFocusHere(g_minWnd);
+        if (target == NULL)
+            target = g_minWnd;
+        if (RootOwner(h) != RootOwner(target))
         {
-            FocusAfterMinimize(g_minWnd);
+            FocusAfterMinimize(target);
             return;
         }
     }
 
-    /* Remember the last window activated on this desktop (D-106). */
+    /* Remember the last window activated on this desktop (D-106). An icon
+       counts wherever its application lives, because icons are on every
+       desktop (D-096); Program Manager's icon too. */
     if (h == g_hwndMain ||
-        (r && !r->parked && r->desk == g_current) ||
-        (h == PmWindow() && !IsIconic(h) && g_pmHome == g_current))
+        (r && !r->parked && (r->desk == g_current || IsIconic(h))) ||
+        (h == PmWindow() && (IsIconic(h) || g_pmHome == g_current)))
     {
         SetLastActive(h);
         if (!IsIconic(h))
@@ -1130,10 +1240,18 @@ static void MoveToDesk(HWND h, int desk)
     }
     g_focus[desk] = h;
 
-    /* The focus goes to the next window of this desktop, unless the user
-       is using the pager. */
+    /* The focus goes to the window that had it on this desktop before the
+       one sent away (D-158), or to the next window of this desktop, unless
+       the user is using the pager. */
     if (GetActiveWindow() != g_hwndMain)
-        ActivateTopWindow();
+    {
+        HWND prev = PrevFocusHere(h);
+        if (prev)
+            FocusOn(prev);
+        else
+            ActivateTopWindow();
+        SetLastActive(GetActiveWindow());
+    }
     QDSetSwitching(FALSE);
     PagerRefresh();
 }
@@ -1319,15 +1437,7 @@ LRESULT CALLBACK _export MainWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
         MSG m;
         while (PeekMessage(&m, hwnd, WM_QD_CHANGED, WM_QD_CHANGED, PM_REMOVE))
             ;
-        /* The window with the focus on this desktop has just been
-           minimized: the activation Windows makes next is not the user's
-           choice (D-158). */
-        if (g_lastOpen && IsWindow(g_lastActive) && IsIconic(g_lastActive))
-        {
-            g_lastOpen = FALSE;
-            g_minWnd   = g_lastActive;
-            g_minTick  = GetTickCount();
-        }
+        NoteLastActiveState();
         ParkStrays();
         PagerRefresh();
         return 0;

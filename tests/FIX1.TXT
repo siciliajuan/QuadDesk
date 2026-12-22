@@ -1,15 +1,24 @@
-QuadDesk - trial QDFIX1, third build (D-158): minimizing never changes desktop
-====================================================================
+QuadDesk - trial QDFIX1, fifth build (D-158): minimizing never changes desktop
+==================================================================
 Install from the QDFIX1 floppy (SETUP.EXE updates the installed copy).
-Rule: if the window that had the focus before the minimized one is on
-another desktop or is an icon, you stay here and the minimized icon gets
-the focus.
-If it is on this desktop (pager included), it gets the focus.
+
+Rule (Juan): after minimizing the window with the focus, you stay on this
+desktop. The focus goes to the window that had it on THIS desktop before
+(if it is still open here - the pager and Program Manager count only if
+you had them active here). If there is none, it goes to the icon of the
+application just minimized. Windows' own choice does not count.
+
+Start every test with Program Manager minimized (an icon), unless the
+test says otherwise, and without clicking the pager.
 
 1. Desktop 1: open Clock. Desktop 2: open Notepad, click it.
    Ctrl+Alt+Shift+Left to desktop 1, click Clock, minimize Clock.
    Expected: you stay on desktop 1; Clock's icon has the focus
    (its label is highlighted). Before the fix: jump to desktop 2.
+
+1b. Same as 1, but with Program Manager open on desktop 1: click it,
+    then click Clock, minimize Clock.
+    Expected: stay on desktop 1; Program Manager has the focus.
 
 2. Desktop 1: open Clock and File Manager. Desktop 2: click Notepad.
    Back to desktop 1: click File Manager, then Clock. Minimize Clock.
@@ -21,43 +30,59 @@ If it is on this desktop (pager included), it gets the focus.
 4. Regression: right after test 1, Task List (Ctrl+Esc) -> Switch To
    Notepad. Expected: jump to desktop 2 with Notepad active.
 
-5. Regression: restore Clock's icon on desktop 1, then minimize it again.
-   Expected: same result as test 1 (no jump).
+5. Restore Clock's icon on desktop 1, then minimize it again. Do it three
+   ways (after each one, repeat test 1 to start again):
+   5a. Double click on the icon (it already has the focus).
+   5b. Double click on Clock in the pager's "Minimized applications".
+   5c. Task List (Ctrl+Esc) -> Clock -> Switch To.
+   Expected every time: same result as test 1 (no jump).
+   (Third build: 5a jumped to desktop 2 with Notepad active - Juan.)
 
 6. Alt+Tab after the fix: repeat test 1 (Clock's icon has the focus on
    desktop 1). Press Alt+Tab once (hold Alt, press Tab, release).
    Expected: jump to desktop 2 with Notepad active; Clock stays an icon.
    This jump is wanted: the user chose the previous window (D-061).
 
-Second build (icons, found by Juan on the 486 with the first QDFIX1):
-
 7. Start Windows. Restore Program Manager (desktop 1). Open Notepad and
    send it to desktop 2 with its system menu. Ctrl+Alt+Shift+Right to
    desktop 2. Minimize Notepad.
-   Expected: stay on desktop 2; Notepad's icon has the focus, not
-   Program Manager's icon.
+   Expected: stay on desktop 2; Notepad's icon has the focus (not the
+   pager, not Program Manager's icon).
+   (Third build: the pager got the focus - Juan.)
 
 8. Continue: Ctrl+Alt+Shift+Left to desktop 1 (Program Manager comes back
    restored). Minimize Program Manager.
-   Expected: stay on desktop 1; Program Manager's icon has the focus, not
-   Notepad's icon.
+   Expected: stay on desktop 1; Program Manager's icon has the focus (not
+   the pager, not Notepad's icon).
+   (Third build: the pager got the focus - Juan.)
 
-Third build (found in the code review: QuadDesk's own focus changes):
-
-9. Desktop 1: open Notepad and Clock; click Notepad. Send Notepad to
-   desktop 2 with its system menu (you stay on desktop 1, Clock gets the
-   focus). Minimize Clock.
+9. Program Manager minimized. Desktop 1: open Notepad and Clock; click
+   Notepad. Send Notepad to desktop 2 with its system menu.
+   Expected: you stay on desktop 1 and Clock gets the focus (the window
+   you used before Notepad). Then minimize Clock.
    Expected: stay on desktop 1; Clock's icon has the focus.
-   (Second build: probably jumps to desktop 2.)
+   (Third build: Program Manager got the focus after sending Notepad
+   away - Juan.)
 
-10. Program Manager open on desktop 1 with Clock: click Program Manager,
-    send it to desktop 2 with its system menu.
-    Expected: you stay on desktop 1, Clock has the focus (not Program
-    Manager's icon).
+10. Program Manager open on desktop 1 with Clock: click Clock, then click
+    Program Manager, and send it to desktop 2 with its system menu.
+    Expected: you stay on desktop 1, Clock has the focus.
 
 11. Probe (behaviour from before the fix, to decide later): desktop 1,
     click Notepad, then click the pager. Click cell 2 (the pager stays
     active). Minimize the pager with its button.
     Report: do you stay on desktop 2? Any jump or flash to desktop 1?
 
-12. Regression: repeat tests 1 to 8.
+12. Icon of another desktop. Desktop 2: open Calculator and minimize it.
+    Desktop 1 with no open windows: Ctrl+Alt+Shift+Left from desktop 2
+    (Notepad active there). Double click Calculator's icon (it opens on
+    desktop 1). Minimize it.
+    Expected: stay on desktop 1; Calculator's icon has the focus.
+
+13. New window, never clicked. Desktop 2: in QDQA check "Abrir a los 5
+    segundos" and press "Ventana principal"; at once go to desktop 1 (no
+    open windows). The window appears there, active. Without clicking it,
+    minimize it.
+    Expected: stay on desktop 1; its icon has the focus.
+
+14. Regression: repeat tests 1 to 12.
